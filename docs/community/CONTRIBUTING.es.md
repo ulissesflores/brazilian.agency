@@ -31,7 +31,7 @@ interrogate -f 100 make_provenance.py run_all.py sync_dossie.py
 
 1. **Cada número publicado se verifica mediante una prueba.** Si un número cambia, cambia la prueba y explica el motivo en el pull request.
 2. **Nunca edites un archivo congelado.** Congelados: `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `CNAME`, `sync_dossie.py`, `make_provenance.py`, `run_all.py`, `assets/`, `dossies/`, `tests/`, `output/`. Publica cualquier corrección en una fe de erratas con fecha o en una nueva versión, sin modificar el original.
-3. **Comprueba el sello antes y después de tu cambio** con `python make_provenance.py --verify`. Los archivos listados como congelados están bajo el sello; `.github/` y los archivos de la comunidad quedan fuera de él; si un archivo sellado debe cambiar, dilo en el pull request, porque exige un sello nuevo y una versión nueva.
+3. **Comprueba el sello antes y después de tu cambio** con `python make_provenance.py --verify`. Archivos bajo el sello: 14, registrados en `output/provenance.json`. Bajo el sello: `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `CNAME`, `sync_dossie.py`, `make_provenance.py`, `run_all.py`, `assets/`, `dossies/`, `tests/`. Congelados solo por esta regla, así que un cambio ahí no haría fallar la comprobación: `output/` (archivos sellados: 0 de 2); `.github/` y los archivos de la comunidad quedan fuera de él; si un archivo sellado debe cambiar, dilo en el pull request, porque exige un sello nuevo y una versión nueva.
 4. **Ningún dato privado.** Ninguna ruta personal, token ni correo electrónico privado; la única excepción son los metadatos públicos del autor.
 5. **Las decisiones van en un ADR** (`docs/adr/`), numerado y fechado, nunca reescrito.
 
