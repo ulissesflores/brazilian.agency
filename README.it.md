@@ -13,6 +13,7 @@
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
 ![test](https://img.shields.io/badge/tests-5_passing-brightgreen)
 ![riproducibile](https://img.shields.io/badge/sealed-SHA--256_chain-success)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18563/badge)](https://www.bestpractices.dev/projects/18563)
 
 [brazilian.agency](https://brazilian.agency) · [Dossier 001](https://brazilian.agency/dossies/001-raio-x-do-brasil/) · [Repository del dossier](https://github.com/ulissesflores/brazil-governments-factcheck) · [DOI 10.5281/zenodo.23604103](https://doi.org/10.5281/zenodo.23604103)
 
