@@ -1,91 +1,201 @@
 <div align="center">
 
-# Open Source Brazilian Intelligence Agency
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-en-dark.svg">
+  <img src="docs/brand/banner-en-light.svg" alt="Open Source Brazilian Intelligence Agency: independent portal of open-source intelligence on Brazil that seals 14 files in one SHA-256 chain and hosts a hashed copy of dossier 001" width="100%">
+</picture>
 
-**Inteligência de fontes abertas sobre política e dados do Brasil: dossiês com dado público hasheado, regra escrita antes do resultado, literatura revisada por pares e DOI. Projeto independente, sem vínculo com governo ou órgão público.**
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
+
+**Open-source intelligence on Brazilian politics and public data: dossiers built only from public sources, with hashed raw data, a rule written before the result, peer-reviewed literature and a DOI. This repository is the portal that publishes them. An independent project, with no link to any government or public body.**
 
 ![license: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
+![tests](https://img.shields.io/badge/tests-5_passing-brightgreen)
 ![reproducible](https://img.shields.io/badge/sealed-SHA--256_chain-success)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18563/badge)](https://www.bestpractices.dev/projects/18563)
 
-[brazilian.agency](https://brazilian.agency) · [Dossiê 001](https://brazilian.agency/dossies/001-raio-x-do-brasil/) · [Repositório do dossiê](https://github.com/ulissesflores/brazil-governments-factcheck)
+[brazilian.agency](https://brazilian.agency) · [Dossier 001](https://brazilian.agency/dossies/001-raio-x-do-brasil/) · [Dossier repository](https://github.com/ulissesflores/brazil-governments-factcheck) · [DOI 10.5281/zenodo.23604103](https://doi.org/10.5281/zenodo.23604103)
 
 </div>
 
 > [!IMPORTANT]
-> **O que é.** O portal estático da Open Source Brazilian Intelligence Agency. "Open source" tem o sentido técnico: inteligência de fontes abertas (OSINT), código e dados abertos. Não é agência de governo, não tem relação com a Agência Brasileira de Inteligência nem com qualquer órgão público, e não guarda nada que não esteja publicado com a fonte.
+> **Finding.** The portal seals 14 files in one SHA-256 chain (`chain_hash` `fbefe5325282…`) and holds one dossier: a hashed copy of its page, dated 2026-10-23. It measures nothing about Brazil. The 57 numbers and 101 series quoted below are what the sealed page of the dossier declares; the checking was done in the dossier's own repository and is not re-run here.
 
 > [!NOTE]
-> Este repositório contém só o portal. Cada dossiê vive no seu próprio repositório, com cadeia de hash, pré-registro, testes e DOI; o portal copia a página publicada e registra o hash da cópia e a origem.
+> This repository holds only the portal. Each dossier lives in its own repository, with its hash chain, pre-registration, tests and DOI; the portal copies the published page and records the hash of the copy and its origin.
 
-## O que este repositório contribui
+**The dossier.** Dossier 001, *Raio-X do Brasil por governo* (an X-ray of Brazil, government by government), is written in Portuguese. Its repository, [brazil-governments-factcheck](https://github.com/ulissesflores/brazil-governments-factcheck), carries its data, rule, tests and the concept DOI `10.5281/zenodo.23604103` (all versions). The methodology is documented in [English](https://github.com/ulissesflores/brazil-governments-factcheck/blob/main/docs/en/METHODOLOGY.md) there, and also in Portuguese, Spanish, Italian and Hebrew. The portal has no article of its own.
 
-1. **Um portal estático, sem CMS e sem banco**, servido pelo GitHub Pages com o domínio `brazilian.agency`: página inicial, dossiês, metadados para busca e compartilhamento (canonical, Open Graph, JSON-LD de Organization, WebSite e Dataset), sitemap e robots.
-2. **Um selo**: `make_provenance.py` encadeia o SHA-256 de todo arquivo publicado num único `chain_hash` e registra, para cada dossiê, o hash da página copiada, o repositório de origem e o DOI.
-3. **Testes que fecham o contrato editorial**: links e ativos existem, metadados são consistentes, a independência está declarada em toda página, o dossiê é a cópia selada.
+## What this contributes
 
-## Em resumo
+1. **A static portal, with no CMS and no database**, served by GitHub Pages under the domain `brazilian.agency`: a home page, the dossier pages, search and sharing metadata (canonical, Open Graph, JSON-LD for Organization, WebSite and Dataset), a sitemap and robots.
+2. **A seal**: `make_provenance.py` chains the SHA-256 of 14 files into one `chain_hash` and records, for the dossier, the hash of the copied page, the source repository and the DOI.
+3. **Selected structural tests** (not a full audit): the local links and assets of the home page exist, the home page has the search and sharing metadata and the JSON-LD types, the home page states the project's independence, the sitemap locations exist and robots and CNAME match, and the dossier page has the hash recorded for its copy.
 
-| Item | Valor |
+## At a glance
+
+| Item | Value |
 |---|---|
-| Dossiês publicados | 1 (Raio-X do Brasil por governo, DOI 10.5281/zenodo.23604103) |
-| Hospedagem | GitHub Pages, domínio `brazilian.agency` (DNS na Hostinger) |
-| Dependências de execução | nenhuma (Python padrão); testes com pytest |
+| Dossiers published | 1: *Raio-X do Brasil por governo*, concept DOI `10.5281/zenodo.23604103` |
+| Dossier page held | snapshot of 2026-10-23, source sha256 `a5b5e9ebf77a32b5…` |
+| Files under the seal | 14 |
+| Tests | 5 in `tests/` (pytest), plus the README checks in `tests_readme/` |
+| Runtime dependencies | 0 (standard-library Python); pytest only to run the tests |
+| Python | 3.11 and 3.12 (the CI matrix) |
+| Hosting | GitHub Pages, custom domain `brazilian.agency` |
 
-## Início rápido
+## Quick start
 
 ```bash
 git clone https://github.com/ulissesflores/brazilian.agency && cd brazilian.agency
+python3 -m pip install -r requirements.txt   # pytest, needed only for the tests; needs network
 python3 run_all.py
 ```
 
-Saída esperada termina com:
+Expected output (the elapsed time varies):
 
 ```text
-provenance verified: chain_hash <64 hex>
+=== 1/2 pytest ===
+.....                                                                    [100%]
+5 passed in 0.04s
+=== 2/2 provenance ===
+provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb
 run_all: OK (codes [0, 0])
 ```
 
-## Atualizar um dossiê
+Without pytest the test step cannot start and `run_all.py` ends in `run_all: FAILED (codes [1, 0])`, while the seal check still passes. The README art and the five README files are locked by a separate check:
 
-Rode `python3 sync_dossie.py <pagina-publicada.html> <numero>-<slug>` (embrulha a página num documento HTML completo com metadados), depois `python3 make_provenance.py` (grava o hash novo e a origem em `output/provenance.json`), depois `python3 run_all.py`. O commit registra a versão do dossiê que entrou.
+```bash
+python3 -m unittest discover -s tests_readme
+```
 
-## O que se afirma e o que não se afirma
+## Update a dossier
 
-| Afirmado | Não afirmado | Congelado |
+Run `python3 sync_dossie.py <published-page.html> 001-raio-x-do-brasil` (it wraps the published page in a complete HTML document with metadata and prints the sha256 of the source page). Then update the `FONTE` record in `make_provenance.py` by hand (source page, its sha256, repository, DOI): `make_provenance.py` only writes the hash of the copy and never fetches the source. Then run `python3 make_provenance.py` and `python3 run_all.py`. The commit records which version of the dossier went in. Only dossier 001 is wired in: another one needs an entry in the `DOSSIES` table of `sync_dossie.py` and a record in `make_provenance.py`. The pages, the code and the tests are sealed, so an update needs a new seal and a new version of the portal (rule 3 of `CONTRIBUTING.md`).
+
+## Results
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cards-en-dark.svg">
+  <img src="docs/brand/cards-en-light.svg" alt="14 files sealed in one SHA-256 chain, 1 dossier published with its own DOI, 5 tests, 0 runtime dependencies" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/chart-en-dark.svg">
+  <img src="docs/brand/chart-en-light.svg" alt="What the portal seal covers, by kind of file: assets 4, pages 3, site files 3, code 3, test file 1" width="100%">
+</picture>
+
+What the seal covers, read from `output/provenance.json`:
+
+| Kind | Files | Which |
 |---|---|---|
-| Cada arquivo publicado está no selo e cada dossiê é a cópia hasheada de uma versão com DOI | Que o portal tenha qualquer autoridade além da fonte citada em cada número | A página de cada dossiê, até a próxima versão do seu repositório |
-| A independência do projeto está escrita em toda página | Qualquer nota de mérito a governo ou pessoa | O emblema (coruja sobre o Cruzeiro do Sul, anel de elos), desenhado para este projeto |
+| Assets | 4 | `assets/emblema.svg`, `assets/emblema-gemini.png`, `assets/emblema-gemini-512.png`, `assets/portal.css` |
+| Pages | 3 | `index.html`, `404.html`, `dossies/001-raio-x-do-brasil/index.html` |
+| Site files | 3 | `CNAME`, `robots.txt`, `sitemap.xml` |
+| Code | 3 | `make_provenance.py`, `run_all.py`, `sync_dossie.py` |
+| Test file | 1 | `tests/test_portal.py` |
 
-## Integridade
+What the sealed home page declares about dossier 001 (v1.0.0, 2026-10-23). These are not measured here:
+
+| Declared | Value |
+|---|---|
+| Numbers of a viral infographic checked against primary sources | 57 |
+| Public series with a hash chain, since 1964 | 101 |
+| Tests that pin each published number, in the dossier's repository | 152 |
+| Dated amendments to the pre-registration | 11 |
+
+Each value is read from `index.html` and locked by `tests_readme/test_brand_numbers.py`. They are the values of the snapshot: the dossier repository has published later versions (v1.0.1 and v1.1.0, as checked on 2026-12-22), and this portal does not follow them. The snapshot also predates a correction that the dossier's `CHANGELOG.md` records as of 2026-10-24 and that v1.0.1 released: the external-debt statement of the page, that the central bank has no official 2026 value of net external debt under any of its definitions, was wrong.
+
+## What is and is not claimed
+
+| Claimed | Not claimed | Frozen |
+|---|---|---|
+| The 14 files are covered by one `chain_hash` that `--verify` recomputes | That the seal covers the whole repository: README, metadata, community files, CI workflows and `output/` are outside it | The 14 sealed files, until a new seal and a new version of the portal |
+| The dossier page is the wrapped copy of one dated page, and its source hash is recorded | That the copy is the latest version of the dossier, or that `--verify` checks the recorded origin (repository, DOI, source hash) against anything: they are constants in `make_provenance.py` | The dossier page, until the next sync |
+| The home page states that the project is independent and has no link to any government or public body | That every page states it (the test reads the home page only), any authority beyond the source cited for each number, any merit rating of a government or a person | The emblem (an owl over the Southern Cross inside a ring of links), designed for this project |
+
+## Integrity
 
 ```bash
 python3 make_provenance.py --verify
 ```
 
-recompõe o `chain_hash` de todos os arquivos publicados e confere o hash do dossiê contra `output/provenance.json`.
+It recomputes the `chain_hash` over the 14 sealed files, `h_0 = sha256('')` and `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` in path order, and compares it with `output/provenance.json`. Success prints `provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb`; if a sealed file changed, it prints `DIVERGES: <path>` for each file whose hash differs from the record and ends in `PROVENANCE FAILED`.
 
-## Estrutura
+For the dossier the record keeps the sha256 of the copy (`ae8995e8b311915b…`), the source page (`output/raio-x.html` of its repository, sha256 `a5b5e9ebf77a32b5…`) and the DOI; a test compares the copy with the record. The copy can be rebuilt: `sync_dossie.py` applied to the source page at commit `c6c107f` of the dossier repository (2026-10-23, between its tags v1.0.0 and v1.0.1) gives a file byte-identical to `dossies/001-raio-x-do-brasil/index.html` (checked 2026-12-22).
+
+`output/` is the record itself and sits outside the seal. The terminal recordings in `docs/demo/` print the chain hash, so they sit outside it too.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo/verify-dark.gif">
+  <img src="docs/demo/verify-light.gif" alt="Terminal recording: the integrity check and the README check" width="100%">
+</picture>
+
+## Layout
 
 ```text
-index.html                 página inicial (portal)
-dossies/<n>-<slug>/        cópia selada da página de cada dossiê
-assets/                    CSS, emblema em SVG (código) e em PNG (cabeçalho e redes)
-robots.txt sitemap.xml     busca
+index.html                 home page of the portal
+dossies/<n>-<slug>/        sealed copy of each dossier page
+assets/                    CSS and the emblem (SVG and PNG)
+robots.txt sitemap.xml     search
 404.html CNAME             GitHub Pages
-make_provenance.py         selo; run_all.py: testes + selo; tests/
+make_provenance.py         the seal: writes and verifies the chain_hash
+run_all.py                 the tests, then the seal check
+sync_dossie.py             wraps a published dossier page
+tests/                     the portal's tests
 output/                    provenance.json, hash-chain.md
+tests_readme/              locks the README art and the five README files
+docs/brand/                the README art, drawn by code in five languages
+docs/demo/                 terminal recordings of the checks
+docs/adr/                  decisions
+docs/community/            contribution guide and code of conduct in four more languages
 ```
 
-## Autor
+## How to contribute
 
-Carlos Ulisses Flores. ORCID [0000-0002-6034-7765](https://orcid.org/0000-0002-6034-7765) · [ulissesflores.com](https://ulissesflores.com) · [Lattes](http://lattes.cnpq.br/6905246706890561)
+Read [CONTRIBUTING.md](CONTRIBUTING.md) ([Português](docs/community/CONTRIBUTING.pt-BR.md), [Español](docs/community/CONTRIBUTING.es.md), [Italiano](docs/community/CONTRIBUTING.it.md), [עברית](docs/community/CONTRIBUTING.he.md)) and the [code of conduct](CODE_OF_CONDUCT.md). A security problem goes through the private channel in [SECURITY.md](SECURITY.md).
 
-## Citação
+## Author
 
-Cite o dossiê, não o portal: cada dossiê tem o próprio DOI (o 001 é 10.5281/zenodo.23604103). Metadados do portal em `CITATION.cff` e `codemeta.json`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lab-lockup-dark.png">
+  <img src="docs/brand/lab-lockup-light.png" width="300" alt="Codex Hash Research Laboratory">
+</picture>
 
-## Licença
+**Carlos Ulisses Flores**, Codex Hash Research Laboratory, Codex Hash Ltda., Brazil. ORCID [0000-0002-6034-7765](https://orcid.org/0000-0002-6034-7765) · [ulissesflores.com](https://ulissesflores.com) · [Lattes](http://lattes.cnpq.br/6905246706890561)
 
-Código: Apache-2.0. Textos, emblema e dados derivados: CC BY 4.0 (`LICENSES/`, `NOTICE`). As páginas de dossiê seguem a licença do repositório de origem.
+## Citation
+
+The portal has no DOI. Cite the dossier you use (each has its own DOI); cite the portal only for the site itself. The metadata is in `CITATION.cff` and `codemeta.json`.
+
+```bibtex
+@dataset{flores_raio_x_brasil,
+  author = {Flores, Carlos Ulisses},
+  title  = {Raio-X do Brasil por governo},
+  doi    = {10.5281/zenodo.23604103},
+  url    = {https://doi.org/10.5281/zenodo.23604103}
+}
+
+@software{flores_brazilian_agency_portal,
+  author  = {Flores, Carlos Ulisses},
+  title   = {Open Source Brazilian Intelligence Agency: portal},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/ulissesflores/brazilian.agency}
+}
+```
+
+The dossier DOI is the concept DOI (all versions); to cite one release, use its version DOI, listed in the dossier repository's `CITATION.cff`.
+
+## License
+
+Code: Apache-2.0. Texts, the emblem and derived data: CC BY 4.0 (`LICENSES/`, `NOTICE`). The README art drawn by code is CC BY 4.0; the laboratory mark is reserved (see `NOTICE`). Dossier pages follow the licence of the repository they come from.
+
+## Anchor references
+
+- Dossier 001 repository: <https://github.com/ulissesflores/brazil-governments-factcheck>, and its concept DOI: <https://doi.org/10.5281/zenodo.23604103>.
+- [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): Seal 1, the portal's chain, and Seal 2, the frozen dossier copies.
+- Decisions: [security baseline](docs/adr/0001-security-baseline-and-protected-main.md), [community files](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), [README art and five languages](docs/adr/0003-readme-art-and-five-language-readme.md).
+- OpenSSF Scorecard, the supply-chain checks named in the first decision: <https://github.com/ossf/scorecard>.
+- schema.org `Dataset`, the type of the JSON-LD block of the home page: <https://schema.org/Dataset>.
