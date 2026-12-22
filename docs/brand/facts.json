@@ -1,0 +1,25 @@
+{
+  "sealed_files": 14,
+  "kinds": {
+    "assets": 4,
+    "pages": 3,
+    "site": 3,
+    "code": 3,
+    "tests": 1
+  },
+  "dossiers": 1,
+  "tests": 5,
+  "runtime_dependencies": 0,
+  "third_party_imports": [],
+  "dossier_id": "001",
+  "chain_hash": "fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb",
+  "dossier_doi": "10.5281/zenodo.23604103",
+  "dossier_copy_sha256": "ae8995e8b311915bd9016d81bdff5fca204e0cf3173a625da711f53ff28cebd0",
+  "dossier_source_sha256": "a5b5e9ebf77a32b52663226c6b7765006b8254c4fa2a69118352662e74b6440b",
+  "declared_by_dossier_page": {
+    "numbers_checked": 57,
+    "series": 101,
+    "tests": 152,
+    "amendments": 11
+  }
+}
