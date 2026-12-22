@@ -7,6 +7,7 @@
 ![license: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
 ![reproducible](https://img.shields.io/badge/sealed-SHA--256_chain-success)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18563/badge)](https://www.bestpractices.dev/projects/18563)
 
 [brazilian.agency](https://brazilian.agency) · [Dossiê 001](https://brazilian.agency/dossies/001-raio-x-do-brasil/) · [Repositório do dossiê](https://github.com/ulissesflores/brazil-governments-factcheck)
 

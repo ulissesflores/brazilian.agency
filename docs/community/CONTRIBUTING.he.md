@@ -29,7 +29,7 @@ interrogate -f 100 make_provenance.py run_all.py sync_dossie.py
 
 ## כללים
 
-1. **כל מספר שפורסם מאומת באמצעות בדיקה.** אם מספר משתנה, שנו את הבדיקה והסבירו את הסיבה ב-pull request.
+1. **כל מספר שפורסם מאומת באמצעות בדיקה.** אם מספר משתנה, שנו את הבדיקה והסבירו את הסיבה ב-pull request. פונקציונליות חדשה (סקריפט, בדיקת אימות, טבלה) מגיעה עם בדיקה ב-`tests/`, שנוספה באותו pull request; ה-CI מריץ את הסוויטה בכל pull request.
 2. **לעולם אל תערכו קובץ קפוא.** קפואים: `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `CNAME`, `sync_dossie.py`, `make_provenance.py`, `run_all.py`, `assets/`, `dossies/`, `tests/`, `output/`. יש לפרסם כל תיקון בהודעת תיקון מתוארכת (erratum) או בגרסה חדשה, בלי לשנות את המקור.
 3. **בדקו את החותם לפני השינוי ואחריו** באמצעות `python make_provenance.py --verify`. קבצים תחת החותם: 14, רשומים ב-`output/provenance.json`. תחת החותם: `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `CNAME`, `sync_dossie.py`, `make_provenance.py`, `run_all.py`, `assets/`, `dossies/`, `tests/`. קפואים לפי כלל זה בלבד, ולכן שינוי בהם לא יגרום לכישלון הבדיקה: `output/` (קבצים חתומים: 0 מתוך 2); התיקייה `.github/` וקובצי הקהילה נמצאים מחוץ לו; אם קובץ חתום חייב להשתנות, ציינו זאת ב-pull request, כי הדבר מחייב חותם חדש וגרסה חדשה.
 4. **אין מידע פרטי.** אין נתיבים אישיים, אסימונים (tokens) או כתובות דוא"ל פרטיות; החריג היחיד הוא המטא-נתונים הציבוריים של המחבר.
