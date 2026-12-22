@@ -17,7 +17,7 @@ RAIZ = Path(__file__).resolve().parent
 DOSSIES = {
     "001-raio-x-do-brasil": {
         "titulo": "Raio-X do Brasil por governo",
-        "descricao": "57 números de um infográfico viral conferidos contra fontes primárias sob uma regra fixada em código; 101 séries públicas com cadeia de hash desde 1964; índice pré-registrado de condições de vida; literatura revisada por pares por episódio; dívida externa nos dois conceitos do Banco Central.",
+        "descricao": "57 números de um infográfico viral conferidos contra fontes primárias sob uma regra fixada em código; 103 séries públicas com cadeia de hash desde 1964; índice pré-registrado de condições de vida; literatura revisada por pares por episódio; dívida externa nos dois conceitos do Banco Central.",
         "doi": "10.5281/zenodo.23604103",
     }
 }

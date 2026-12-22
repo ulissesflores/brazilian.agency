@@ -1,5 +1,5 @@
 {
- "chain_hash": "fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb",
+ "chain_hash": "897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3",
  "files": [
   {
    "path": "404.html",
@@ -27,15 +27,15 @@
   },
   {
    "path": "dossies/001-raio-x-do-brasil/index.html",
-   "sha256": "ae8995e8b311915bd9016d81bdff5fca204e0cf3173a625da711f53ff28cebd0"
+   "sha256": "c2cda61eee9b014b2bd8706e62b92042fa5e9cba639eb7baba9cf066a4bf5fad"
   },
   {
    "path": "index.html",
-   "sha256": "250d55cf011964df23a5b5d7c7f92532e6971d9c4b8b7599e312d502c0f11616"
+   "sha256": "50a0e79db017fe37f8dc93b1cef15041473f72597df6f6c2507390ab760c5382"
   },
   {
    "path": "make_provenance.py",
-   "sha256": "eeab079da4e76964dbd8c8f580e93195c5c97421fdae86dc5c782c4bcd2d649b"
+   "sha256": "3b4575607b050abac422e97fe3aa25a26acdbd1faed1185adab3911f603b7613"
   },
   {
    "path": "robots.txt",
@@ -47,23 +47,23 @@
   },
   {
    "path": "sitemap.xml",
-   "sha256": "ff5cfb5e983b9c659cb4dd13df0e47de113c16c78ca49a79f5c2b32f3aa70553"
+   "sha256": "28823a428623a5fa7c53bb3ea639b76b09353de50fbcc3212ddd4789caf0c63d"
   },
   {
    "path": "sync_dossie.py",
-   "sha256": "eee74faff937b0f520a260da07d578a5597cb03b4381e62fd5215d23fe781908"
+   "sha256": "d8606179a6b8d80b3d0c485af4b2580877c16d18d16cdc31a62d7949e23ce466"
   },
   {
    "path": "tests/test_portal.py",
-   "sha256": "1ff3f52d9fc1bb9e98359218174234c1d1af47e7cc60a3dcb3e487dd5e0f341e"
+   "sha256": "878d092d176bd91ae2bdfb3e40fc627027d91644ed510706e6bef6b9db03e182"
   }
  ],
  "dossie_001": {
-  "sha256": "ae8995e8b311915bd9016d81bdff5fca204e0cf3173a625da711f53ff28cebd0",
+  "sha256": "c2cda61eee9b014b2bd8706e62b92042fa5e9cba639eb7baba9cf066a4bf5fad",
   "repositorio": "https://github.com/ulissesflores/brazil-governments-factcheck",
   "doi": "10.5281/zenodo.23604103",
   "pagina_fonte": "output/raio-x.html",
-  "sha256_fonte": "a5b5e9ebf77a32b52663226c6b7765006b8254c4fa2a69118352662e74b6440b"
+  "sha256_fonte": "dbfa375349909db528a862800feeba15cceee560485ac5ab54a734cf50a59cdc"
  },
  "rule": "h_0 = sha256(''); h_i = sha256(h_{i-1} + path_i + sha256(file_i)); path order"
 }

@@ -11,7 +11,7 @@
 
 ![license: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
-![tests](https://img.shields.io/badge/tests-5_passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-6_passing-brightgreen)
 ![reproducible](https://img.shields.io/badge/sealed-SHA--256_chain-success)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18563/badge)](https://www.bestpractices.dev/projects/18563)
 
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** The portal seals 14 files in one SHA-256 chain (`chain_hash` `fbefe5325282…`) and holds one dossier: a hashed copy of its page, dated 2026-10-23. It measures nothing about Brazil. The 57 numbers and 101 series quoted below are what the sealed page of the dossier declares; the checking was done in the dossier's own repository and is not re-run here.
+> **Finding.** The portal seals 14 files in one SHA-256 chain (`chain_hash` `897b3252be65…`) and holds one dossier: a hashed copy of its page, dated 2026-10-28. It measures nothing about Brazil. The 57 numbers and 103 series quoted below are what the sealed page of the dossier declares; the checking was done in the dossier's own repository and is not re-run here.
 
 > [!NOTE]
 > This repository holds only the portal. Each dossier lives in its own repository, with its hash chain, pre-registration, tests and DOI; the portal copies the published page and records the hash of the copy and its origin.
@@ -38,9 +38,9 @@
 | Item | Value |
 |---|---|
 | Dossiers published | 1: *Raio-X do Brasil por governo*, concept DOI `10.5281/zenodo.23604103` |
-| Dossier page held | snapshot of 2026-10-23, source sha256 `a5b5e9ebf77a32b5…` |
+| Dossier page held | snapshot of 2026-10-28, source sha256 `dbfa375349909db5…` |
 | Files under the seal | 14 |
-| Tests | 5 in `tests/` (pytest), plus the README checks in `tests_readme/` |
+| Tests | 6 in `tests/` (pytest), plus the README checks in `tests_readme/` |
 | Runtime dependencies | 0 (standard-library Python); pytest only to run the tests |
 | Python | 3.11 and 3.12 (the CI matrix) |
 | Hosting | GitHub Pages, custom domain `brazilian.agency` |
@@ -57,10 +57,10 @@ Expected output (the elapsed time varies):
 
 ```text
 === 1/2 pytest ===
-.....                                                                    [100%]
-5 passed in 0.04s
+......                                                                   [100%]
+6 passed in 0.04s
 === 2/2 provenance ===
-provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb
+provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3
 run_all: OK (codes [0, 0])
 ```
 
@@ -78,7 +78,7 @@ Run `python3 sync_dossie.py <published-page.html> 001-raio-x-do-brasil` (it wrap
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cards-en-dark.svg">
-  <img src="docs/brand/cards-en-light.svg" alt="14 files sealed in one SHA-256 chain, 1 dossier published with its own DOI, 5 tests, 0 runtime dependencies" width="100%">
+  <img src="docs/brand/cards-en-light.svg" alt="14 files sealed in one SHA-256 chain, 1 dossier published with its own DOI, 6 tests, 0 runtime dependencies" width="100%">
 </picture>
 
 <picture>
@@ -96,16 +96,16 @@ What the seal covers, read from `output/provenance.json`:
 | Code | 3 | `make_provenance.py`, `run_all.py`, `sync_dossie.py` |
 | Test file | 1 | `tests/test_portal.py` |
 
-What the sealed home page declares about dossier 001 (v1.0.0, 2026-10-23). These are not measured here:
+What the sealed home page declares about dossier 001 (v1.0.1, 2026-10-28). These are not measured here:
 
 | Declared | Value |
 |---|---|
 | Numbers of a viral infographic checked against primary sources | 57 |
-| Public series with a hash chain, since 1964 | 101 |
-| Tests that pin each published number, in the dossier's repository | 152 |
-| Dated amendments to the pre-registration | 11 |
+| Public series with a hash chain, since 1964 | 103 |
+| Tests that pin each published number, in the dossier's repository | 120 |
+| Dated amendments to the pre-registration | 13 |
 
-Each value is read from `index.html` and locked by `tests_readme/test_brand_numbers.py`. They are the values of the snapshot: the dossier repository has published later versions (v1.0.1 and v1.1.0, as checked on 2026-12-22), and this portal does not follow them. The snapshot also predates a correction that the dossier's `CHANGELOG.md` records as of 2026-10-24 and that v1.0.1 released: the external-debt statement of the page, that the central bank has no official 2026 value of net external debt under any of its definitions, was wrong.
+Each value is read from `index.html` and locked by `tests_readme/test_brand_numbers.py`. They are the values of the page as of dossier v1.0.1 (2026-10-28). The dossier repository's later version, v1.1.0 (2026-11-03, as checked on 2026-12-22), adds a causal-evidence layer that this page does not carry, and this portal does not follow it. The copy replaced an earlier snapshot (2026-10-23) that carried an error, corrected in v1.0.1: the page said that the central bank has no official 2026 value of net external debt under any of its definitions.
 
 ## What is and is not claimed
 
@@ -121,9 +121,9 @@ Each value is read from `index.html` and locked by `tests_readme/test_brand_numb
 python3 make_provenance.py --verify
 ```
 
-It recomputes the `chain_hash` over the 14 sealed files, `h_0 = sha256('')` and `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` in path order, and compares it with `output/provenance.json`. Success prints `provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb`; if a sealed file changed, it prints `DIVERGES: <path>` for each file whose hash differs from the record and ends in `PROVENANCE FAILED`.
+It recomputes the `chain_hash` over the 14 sealed files, `h_0 = sha256('')` and `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` in path order, and compares it with `output/provenance.json`. Success prints `provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3`; if a sealed file changed, it prints `DIVERGES: <path>` for each file whose hash differs from the record and ends in `PROVENANCE FAILED`.
 
-For the dossier the record keeps the sha256 of the copy (`ae8995e8b311915b…`), the source page (`output/raio-x.html` of its repository, sha256 `a5b5e9ebf77a32b5…`) and the DOI; a test compares the copy with the record. The copy can be rebuilt: `sync_dossie.py` applied to the source page at commit `c6c107f` of the dossier repository (2026-10-23, between its tags v1.0.0 and v1.0.1) gives a file byte-identical to `dossies/001-raio-x-do-brasil/index.html` (checked 2026-12-22).
+For the dossier the record keeps the sha256 of the copy (`c2cda61eee9b014b…`), the source page (`output/raio-x.html` of its repository, sha256 `dbfa375349909db5…`) and the DOI; a test compares the copy with the record. The copy can be rebuilt: `sync_dossie.py` applied to `output/raio-x.html` of the dossier repository at tag v1.0.1 (the file is identical at v1.1.0) gives a file byte-identical to `dossies/001-raio-x-do-brasil/index.html` (checked 2026-12-22).
 
 `output/` is the record itself and sits outside the seal. The terminal recordings in `docs/demo/` print the chain hash, so they sit outside it too.
 
@@ -196,6 +196,6 @@ Code: Apache-2.0. Texts, the emblem and derived data: CC BY 4.0 (`LICENSES/`, `N
 
 - Dossier 001 repository: <https://github.com/ulissesflores/brazil-governments-factcheck>, and its concept DOI: <https://doi.org/10.5281/zenodo.23604103>.
 - [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): Seal 1, the portal's chain, and Seal 2, the frozen dossier copies.
-- Decisions: [security baseline](docs/adr/0001-security-baseline-and-protected-main.md), [community files](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), [README art and five languages](docs/adr/0003-readme-art-and-five-language-readme.md).
+- Decisions: [security baseline](docs/adr/0001-security-baseline-and-protected-main.md), [community files](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), [README art and five languages](docs/adr/0004-readme-art-and-five-language-readme.md).
 - OpenSSF Scorecard, the supply-chain checks named in the first decision: <https://github.com/ossf/scorecard>.
 - schema.org `Dataset`, the type of the JSON-LD block of the home page: <https://schema.org/Dataset>.

@@ -11,7 +11,7 @@
 
 ![licença: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
-![testes](https://img.shields.io/badge/tests-5_passing-brightgreen)
+![testes](https://img.shields.io/badge/tests-6_passing-brightgreen)
 ![reproduzível](https://img.shields.io/badge/sealed-SHA--256_chain-success)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18563/badge)](https://www.bestpractices.dev/projects/18563)
 
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** O portal sela 14 arquivos numa cadeia SHA-256 (`chain_hash` `fbefe5325282…`) e guarda um dossiê: a cópia com hash da página dele, de 2026-10-23. O portal não mede nada sobre o Brasil. Os 57 números e as 101 séries citados abaixo são os que a página selada do dossiê declara; a conferência foi feita no repositório do próprio dossiê e não é refeita aqui.
+> **Achado.** O portal sela 14 arquivos numa cadeia SHA-256 (`chain_hash` `897b3252be65…`) e guarda um dossiê: a cópia com hash da página dele, de 2026-10-28. O portal não mede nada sobre o Brasil. Os 57 números e as 103 séries citados abaixo são os que a página selada do dossiê declara; a conferência foi feita no repositório do próprio dossiê e não é refeita aqui.
 
 > [!NOTE]
 > Este repositório contém só o portal. Cada dossiê fica no seu próprio repositório, com cadeia de hash, pré-registro, testes e DOI; o portal copia a página publicada e registra o hash da cópia e a origem.
@@ -38,9 +38,9 @@
 | Item | Valor |
 |---|---|
 | Dossiês publicados | 1: *Raio-X do Brasil por governo*, DOI de conceito `10.5281/zenodo.23604103` |
-| Página do dossiê guardada | retrato de 2026-10-23, sha256 da fonte `a5b5e9ebf77a32b5…` |
+| Página do dossiê guardada | retrato de 2026-10-28, sha256 da fonte `dbfa375349909db5…` |
 | Arquivos sob o selo | 14 |
-| Testes | 5 em `tests/` (pytest), mais as checagens do README em `tests_readme/` |
+| Testes | 6 em `tests/` (pytest), mais as checagens do README em `tests_readme/` |
 | Dependências de execução | 0 (somente a biblioteca padrão do Python); pytest só para rodar os testes |
 | Python | 3.11 e 3.12 (a matriz do CI) |
 | Hospedagem | GitHub Pages, domínio próprio `brazilian.agency` |
@@ -57,10 +57,10 @@ Saída esperada (o tempo decorrido varia):
 
 ```text
 === 1/2 pytest ===
-.....                                                                    [100%]
-5 passed in 0.04s
+......                                                                   [100%]
+6 passed in 0.04s
 === 2/2 provenance ===
-provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb
+provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3
 run_all: OK (codes [0, 0])
 ```
 
@@ -78,7 +78,7 @@ Rode `python3 sync_dossie.py <published-page.html> 001-raio-x-do-brasil` (coloca
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cards-pt-BR-dark.svg">
-  <img src="docs/brand/cards-pt-BR-light.svg" alt="14 arquivos selados numa cadeia SHA-256, 1 dossiê publicado com DOI próprio, 5 testes, 0 dependências de execução" width="100%">
+  <img src="docs/brand/cards-pt-BR-light.svg" alt="14 arquivos selados numa cadeia SHA-256, 1 dossiê publicado com DOI próprio, 6 testes, 0 dependências de execução" width="100%">
 </picture>
 
 <picture>
@@ -96,16 +96,16 @@ O que o selo cobre, lido de `output/provenance.json`:
 | Código | 3 | `make_provenance.py`, `run_all.py`, `sync_dossie.py` |
 | Arquivo de teste | 1 | `tests/test_portal.py` |
 
-O que a página inicial selada declara sobre o dossiê 001 (v1.0.0, 2026-10-23). Isto não é medido aqui:
+O que a página inicial selada declara sobre o dossiê 001 (v1.0.1, 2026-10-28). Isto não é medido aqui:
 
 | Declarado | Valor |
 |---|---|
 | Números de um infográfico viral conferidos contra fontes primárias | 57 |
-| Séries públicas com cadeia de hash, desde 1964 | 101 |
-| Testes que fixam o valor de cada número publicado, no repositório do dossiê | 152 |
-| Emendas datadas ao pré-registro | 11 |
+| Séries públicas com cadeia de hash, desde 1964 | 103 |
+| Testes que fixam o valor de cada número publicado, no repositório do dossiê | 120 |
+| Emendas datadas ao pré-registro | 13 |
 
-Cada valor é lido de `index.html` e travado por `tests_readme/test_brand_numbers.py`. São os valores do retrato: o repositório do dossiê publicou versões posteriores (v1.0.1 e v1.1.0, conforme verificado em 2026-12-22), e este portal não as acompanha. O retrato também é anterior a uma correção que o `CHANGELOG.md` do dossiê registra em 2026-10-24 e que a v1.0.1 publicou: a afirmação da página sobre a dívida externa, de que o banco central não tem valor oficial de 2026 da dívida externa líquida em nenhuma das definições, estava errada.
+Cada valor é lido de `index.html` e travado por `tests_readme/test_brand_numbers.py`. São os valores da página na versão v1.0.1 do dossiê (2026-10-28). A versão posterior do repositório do dossiê, a v1.1.0 (2026-11-03, conforme verificado em 2026-12-22), acrescenta uma camada de evidência causal que esta página não traz, e este portal não a acompanha. A cópia substituiu um retrato anterior (2026-10-23) que trazia um erro, corrigido na v1.0.1: a página dizia que o banco central não tem valor oficial de 2026 da dívida externa líquida em nenhuma das definições.
 
 ## O que se afirma e o que não se afirma
 
@@ -121,9 +121,9 @@ Cada valor é lido de `index.html` e travado por `tests_readme/test_brand_number
 python3 make_provenance.py --verify
 ```
 
-Recalcula o `chain_hash` dos 14 arquivos selados, `h_0 = sha256('')` e `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` na ordem dos caminhos, e confere com `output/provenance.json`. Em caso de sucesso, imprime `provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb`; se um arquivo selado mudou, imprime `DIVERGES: <path>` para cada arquivo cujo hash difere do registro e termina em `PROVENANCE FAILED`.
+Recalcula o `chain_hash` dos 14 arquivos selados, `h_0 = sha256('')` e `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` na ordem dos caminhos, e confere com `output/provenance.json`. Em caso de sucesso, imprime `provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3`; se um arquivo selado mudou, imprime `DIVERGES: <path>` para cada arquivo cujo hash difere do registro e termina em `PROVENANCE FAILED`.
 
-Para o dossiê, o registro guarda o sha256 da cópia (`ae8995e8b311915b…`), da página de origem (`output/raio-x.html` do repositório dele, sha256 `a5b5e9ebf77a32b5…`) e o DOI; um teste compara a cópia com o registro. A cópia pode ser refeita: o `sync_dossie.py` aplicado à página de origem no commit `c6c107f` do repositório do dossiê (2026-10-23, entre as tags v1.0.0 e v1.0.1) dá um arquivo idêntico byte a byte a `dossies/001-raio-x-do-brasil/index.html` (conferido em 2026-12-22).
+Para o dossiê, o registro guarda o sha256 da cópia (`c2cda61eee9b014b…`), da página de origem (`output/raio-x.html` do repositório dele, sha256 `dbfa375349909db5…`) e o DOI; um teste compara a cópia com o registro. A cópia pode ser refeita: o `sync_dossie.py` aplicado a `output/raio-x.html` do repositório do dossiê na tag v1.0.1 (o arquivo é idêntico na v1.1.0) dá um arquivo idêntico byte a byte a `dossies/001-raio-x-do-brasil/index.html` (conferido em 2026-12-22).
 
 `output/` é o próprio registro e fica fora do selo. As gravações de terminal em `docs/demo/` imprimem o hash da cadeia, então ficam fora dele também.
 
@@ -196,6 +196,6 @@ Código: Apache-2.0. Textos, emblema e dados derivados: CC BY 4.0 (`LICENSES/`, 
 
 - Repositório do dossiê 001: <https://github.com/ulissesflores/brazil-governments-factcheck>, e o DOI de conceito do dossiê: <https://doi.org/10.5281/zenodo.23604103>.
 - [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): o selo 1, a cadeia do portal, e o selo 2, as cópias congeladas dos dossiês.
-- Decisões: [base de segurança](docs/adr/0001-security-baseline-and-protected-main.md), [arquivos da comunidade](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), [arte do README e cinco idiomas](docs/adr/0003-readme-art-and-five-language-readme.md).
+- Decisões: [base de segurança](docs/adr/0001-security-baseline-and-protected-main.md), [arquivos da comunidade](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), [arte do README e cinco idiomas](docs/adr/0004-readme-art-and-five-language-readme.md).
 - OpenSSF Scorecard, as checagens de cadeia de suprimentos citadas na primeira decisão: <https://github.com/ossf/scorecard>.
 - schema.org `Dataset`, o tipo do bloco JSON-LD da página inicial: <https://schema.org/Dataset>.

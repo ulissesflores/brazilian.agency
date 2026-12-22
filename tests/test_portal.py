@@ -90,3 +90,18 @@ def test_dossier_001_is_the_sealed_copy():
         in texto
     )
     assert "claude:viewport" not in texto
+
+
+def test_dossier_copy_is_wrapped_exactly_as_sync_dossie_writes_it():
+    """The copy starts and ends with what ``embrulhar`` produces, so a stale wrapper cannot hide."""
+    import sys
+
+    sys.path.insert(0, str(RAIZ))
+    from sync_dossie import embrulhar
+
+    pasta = "001-raio-x-do-brasil"
+    marcador = "\u0001CORPO\u0001"
+    cabeca, cauda = embrulhar(marcador, pasta).split(marcador)
+    texto = (RAIZ / "dossies" / pasta / "index.html").read_text(encoding="utf-8")
+    assert texto.startswith(cabeca)
+    assert texto.endswith(cauda)

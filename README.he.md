@@ -11,7 +11,7 @@
 
 ![רישיון: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
-![בדיקות](https://img.shields.io/badge/tests-5_passing-brightgreen)
+![בדיקות](https://img.shields.io/badge/tests-6_passing-brightgreen)
 ![ניתן לשחזור](https://img.shields.io/badge/sealed-SHA--256_chain-success)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18563/badge)](https://www.bestpractices.dev/projects/18563)
 
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **ממצא.** הפורטל חותם 14 קבצים בשרשרת SHA-256 אחת (`chain_hash` ‏`fbefe5325282…`) ומחזיק תיק אחד: עותק של הדף שלו עם גיבוב רשום, מ-2026-10-23. הוא אינו מודד דבר על ברזיל. 57 המספרים ו-101 הסדרות המצוינים להלן הם מה שהדף החתום של התיק מצהיר עליו; הבדיקה נעשתה במאגר של התיק עצמו ואינה מורצת מחדש כאן.
+> **ממצא.** הפורטל חותם 14 קבצים בשרשרת SHA-256 אחת (`chain_hash` ‏`897b3252be65…`) ומחזיק תיק אחד: עותק של הדף שלו עם גיבוב רשום, מ-2026-10-28. הוא אינו מודד דבר על ברזיל. 57 המספרים ו-103 הסדרות המצוינים להלן הם מה שהדף החתום של התיק מצהיר עליו; הבדיקה נעשתה במאגר של התיק עצמו ואינה מורצת מחדש כאן.
 
 > [!NOTE]
 > המאגר הזה מכיל רק את הפורטל. כל תיק חי במאגר משלו, עם שרשרת גיבובים, רישום מוקדם (pre-registration), בדיקות ו-DOI; הפורטל מעתיק את הדף שפורסם ורושם את הגיבוב של העותק ואת מקורו.
@@ -40,9 +40,9 @@
 | פריט | ערך |
 |---|---|
 | תיקים שפורסמו | 1: *Raio-X do Brasil por governo*, ‏DOI לכל הגרסאות (Concept DOI) `10.5281/zenodo.23604103` |
-| העותק השמור של דף התיק | תמונת מצב של 2026-10-23, ‏sha256 של המקור `a5b5e9ebf77a32b5…` |
+| העותק השמור של דף התיק | תמונת מצב של 2026-10-28, ‏sha256 של המקור `dbfa375349909db5…` |
 | קבצים תחת החותם | 14 |
-| בדיקות | 5 ב-`tests/` (pytest), וכן בדיקות ה-README ב-`tests_readme/` |
+| בדיקות | 6 ב-`tests/` (pytest), וכן בדיקות ה-README ב-`tests_readme/` |
 | תלויות בזמן ריצה | 0 (הספרייה הסטנדרטית של Python בלבד); pytest רק להרצת הבדיקות |
 | Python | 3.11 ו-3.12 (מטריצת ה-CI) |
 | אחסון | GitHub Pages, דומיין מותאם אישית `brazilian.agency` |
@@ -65,10 +65,10 @@ python3 run_all.py
 
 ```text
 === 1/2 pytest ===
-.....                                                                    [100%]
-5 passed in 0.04s
+......                                                                   [100%]
+6 passed in 0.04s
 === 2/2 provenance ===
-provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb
+provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3
 run_all: OK (codes [0, 0])
 ```
 
@@ -94,7 +94,7 @@ python3 -m unittest discover -s tests_readme
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cards-he-dark.svg">
-  <img src="docs/brand/cards-he-light.svg" alt="14 קבצים חתומים בשרשרת SHA-256 אחת, 1 תיק שפורסם עם DOI משלו, 5 בדיקות, 0 תלויות בזמן ריצה" width="100%">
+  <img src="docs/brand/cards-he-light.svg" alt="14 קבצים חתומים בשרשרת SHA-256 אחת, 1 תיק שפורסם עם DOI משלו, 6 בדיקות, 0 תלויות בזמן ריצה" width="100%">
 </picture>
 
 <picture>
@@ -114,16 +114,16 @@ python3 -m unittest discover -s tests_readme
 | קוד | 3 | `make_provenance.py`, ‏`run_all.py`, ‏`sync_dossie.py` |
 | קובץ בדיקות | 1 | `tests/test_portal.py` |
 
-מה שדף הבית החתום מצהיר על תיק 001 (v1.0.0, ‏2026-10-23). אלה אינם נמדדים כאן:
+מה שדף הבית החתום מצהיר על תיק 001 (v1.0.1, ‏2026-10-28). אלה אינם נמדדים כאן:
 
 | הוצהר | ערך |
 |---|---|
 | מספרים של אינפוגרפיקה ויראלית שנבדקו מול מקורות ראשוניים | 57 |
-| סדרות ציבוריות עם שרשרת גיבובים, מאז 1964 | 101 |
-| בדיקות המוודאות שכל מספר שפורסם נשאר ללא שינוי, במאגר של התיק | 152 |
-| תיקונים מתוארכים לרישום המוקדם | 11 |
+| סדרות ציבוריות עם שרשרת גיבובים, מאז 1964 | 103 |
+| בדיקות המוודאות שכל מספר שפורסם נשאר ללא שינוי, במאגר של התיק | 120 |
+| תיקונים מתוארכים לרישום המוקדם | 13 |
 
-כל ערך נקרא מ-`index.html` והבדיקה `tests_readme/test_brand_numbers.py` מוודאת שהוא לא השתנה. אלה ערכי תמונת המצב: מאגר התיק פרסם גרסאות מאוחרות יותר (v1.0.1 ו-v1.1.0, כפי שנבדק ב-2026-12-22), והפורטל הזה אינו עוקב אחריהן. תמונת המצב קודם גם לתיקון שתועד ב-`CHANGELOG.md` של התיק בתאריך 2026-10-24 ונכלל בגרסה v1.0.1: הקביעה בדף שלפיה אין לבנק המרכזי נתון רשמי לשנת 2026 על החוב החיצוני נטו, לפי אף אחת מהגדרותיו, הייתה שגויה.
+כל ערך נקרא מ-`index.html` והבדיקה `tests_readme/test_brand_numbers.py` מוודאת שהוא לא השתנה. אלה ערכי הדף בגרסה v1.0.1 של התיק (2026-10-28). הגרסה המאוחרת יותר של מאגר התיק, v1.1.0 (2026-11-03, כפי שנבדק ב-2026-12-22), מוסיפה שכבת ראיות סיבתיות שהדף הזה אינו נושא, והפורטל הזה אינו עוקב אחריה. העותק החליף תמונת מצב קודמת (2026-10-23) שהכילה שגיאה, שתוקנה ב-v1.0.1: הדף קבע שאין לבנק המרכזי נתון רשמי לשנת 2026 על החוב החיצוני נטו, לפי אף אחת מהגדרותיו.
 
 ## מה נטען ומה לא
 
@@ -143,9 +143,9 @@ python3 make_provenance.py --verify
 
 <div dir="rtl">
 
-הפקודה מחשבת מחדש את ה-`chain_hash` של 14 הקבצים החתומים, ‏`h_0 = sha256('')` ו-`h_i = sha256(h_{i-1} + path_i + sha256(file_i))` לפי סדר הנתיבים, ומשווה אותו אל `output/provenance.json`. אם הבדיקה מצליחה, הפקודה מדפיסה `provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb`; אם קובץ חתום השתנה, היא מדפיסה `DIVERGES: <path>` לכל קובץ שהגיבוב שלו שונה מהרישום ומסתיימת ב-`PROVENANCE FAILED`.
+הפקודה מחשבת מחדש את ה-`chain_hash` של 14 הקבצים החתומים, ‏`h_0 = sha256('')` ו-`h_i = sha256(h_{i-1} + path_i + sha256(file_i))` לפי סדר הנתיבים, ומשווה אותו אל `output/provenance.json`. אם הבדיקה מצליחה, הפקודה מדפיסה `provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3`; אם קובץ חתום השתנה, היא מדפיסה `DIVERGES: <path>` לכל קובץ שהגיבוב שלו שונה מהרישום ומסתיימת ב-`PROVENANCE FAILED`.
 
-עבור התיק הרישום שומר את ה-sha256 של העותק (`ae8995e8b311915b…`), של דף המקור (`output/raio-x.html` במאגר שלו, ‏sha256 ‏`a5b5e9ebf77a32b5…`) ואת ה-DOI; בדיקה משווה את העותק אל הרישום. אפשר לבנות את העותק מחדש: הרצת `sync_dossie.py` על דף המקור ב-commit ‏`c6c107f` של מאגר התיק (‏2026-10-23, בין התגיות v1.0.0 ו-v1.0.1) מפיקה קובץ זהה בייט לבייט ל-`dossies/001-raio-x-do-brasil/index.html` (נבדק ב-2026-12-22).
+עבור התיק הרישום שומר את ה-sha256 של העותק (`c2cda61eee9b014b…`), של דף המקור (`output/raio-x.html` במאגר שלו, ‏sha256 ‏`dbfa375349909db5…`) ואת ה-DOI; בדיקה משווה את העותק אל הרישום. אפשר לבנות את העותק מחדש: הרצת `sync_dossie.py` על `output/raio-x.html` של מאגר התיק בתגית v1.0.1 (הקובץ זהה ב-v1.1.0) מפיקה קובץ זהה בייט לבייט ל-`dossies/001-raio-x-do-brasil/index.html` (נבדק ב-2026-12-22).
 
 `output/` הוא הרישום עצמו ונמצא מחוץ לחותם. בהקלטות המסוף ב-`docs/demo/` מוצג גיבוב השרשרת, ולכן גם הן מחוץ לחותם.
 
@@ -234,7 +234,7 @@ docs/community/            contribution guide and code of conduct in four more l
 
 - מאגר תיק 001: <https://github.com/ulissesflores/brazil-governments-factcheck>, וה-DOI המושגי שלו: <https://doi.org/10.5281/zenodo.23604103>.
 - [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): חותם 1, שרשרת הפורטל, וחותם 2, עותקי התיקים הקפואים.
-- החלטות: [תשתית אבטחה בסיסית](docs/adr/0001-security-baseline-and-protected-main.md), ‏[קבצי קהילה](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), ‏[הגרפיקה של ה-README וחמש שפות](docs/adr/0003-readme-art-and-five-language-readme.md).
+- החלטות: [תשתית אבטחה בסיסית](docs/adr/0001-security-baseline-and-protected-main.md), ‏[קבצי קהילה](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), ‏[הגרפיקה של ה-README וחמש שפות](docs/adr/0004-readme-art-and-five-language-readme.md).
 - OpenSSF Scorecard, בדיקות שרשרת האספקה שהוזכרו בהחלטה הראשונה: <https://github.com/ossf/scorecard>.
 - schema.org ‏`Dataset`, הסוג של בלוק ה-JSON-LD בדף הבית: <https://schema.org/Dataset>.
 
