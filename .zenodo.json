@@ -3,7 +3,7 @@
   "upload_type": "software",
   "version": "0.1.0",
   "access_right": "open",
-  "notes": "The portal is not a citable object; each dossier has its own DOI (dossier 001: 10.5281/zenodo.23604103).",
+  "notes": "The portal is not a citable object; each dossier has its own DOI (dossier 001: 10.5281/zenodo.23604103). The licence field names the texts and data (CC BY 4.0); the code is Apache-2.0 (see NOTICE).",
   "license": "cc-by-4.0",
   "creators": [
     {

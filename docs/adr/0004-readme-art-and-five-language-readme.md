@@ -3,7 +3,7 @@ SPDX-License-Identifier: CC-BY-4.0
 SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 -->
 
-# 3. README art and five-language README drawn from the data, numbers locked by a test outside the seal
+# 4. README art and five-language README drawn from the data, numbers locked by a test outside the seal
 
 - Status: accepted
 - Date: 2026-12-22
@@ -57,3 +57,10 @@ without a new seal and a new version of the portal. A README picture in `assets/
   version.
 - The check of the dark laboratory mark needs Pillow, which the CI does not install (an unpinned install would lower the
   pinned-dependency score); it is skipped there and runs wherever Pillow is present.
+
+## Update (2026-12-22)
+
+The held page was replaced before the first version: the copy is now the dossier page at tag v1.0.1 (identical at
+v1.1.0), which carries the corrected external-debt statement, and `sync_dossie.py` reproduces it byte for byte. The
+statements above about the commit `c6c107f`, the 2026-10-23 snapshot and the uncorrected page describe the state when
+this decision was taken (2026-12-22, earlier in the day). `sitemap.xml` dates follow the change.

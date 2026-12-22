@@ -11,7 +11,7 @@
 
 ![licenza: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
-![test](https://img.shields.io/badge/tests-5_passing-brightgreen)
+![test](https://img.shields.io/badge/tests-6_passing-brightgreen)
 ![riproducibile](https://img.shields.io/badge/sealed-SHA--256_chain-success)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18563/badge)](https://www.bestpractices.dev/projects/18563)
 
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Il portale sigilla 14 file in una catena SHA-256 (`chain_hash` `fbefe5325282…`) e conserva un dossier: la copia con hash della sua pagina, datata 2026-10-23. Non misura nulla sul Brasile. I 57 numeri e le 101 serie citati sotto sono quelli che dichiara la pagina sigillata del dossier; la verifica è stata fatta nel repository del dossier stesso e qui non viene rifatta.
+> **Risultato.** Il portale sigilla 14 file in una catena SHA-256 (`chain_hash` `897b3252be65…`) e conserva un dossier: la copia con hash della sua pagina, datata 2026-10-28. Non misura nulla sul Brasile. I 57 numeri e le 103 serie citati sotto sono quelli che dichiara la pagina sigillata del dossier; la verifica è stata fatta nel repository del dossier stesso e qui non viene rifatta.
 
 > [!NOTE]
 > Questo repository contiene solo il portale. Ogni dossier è ospitato nel proprio repository, con catena di hash, preregistrazione, test e DOI; il portale copia la pagina pubblicata e registra l'hash della copia e la sua origine.
@@ -38,9 +38,9 @@
 | Voce | Valore |
 |---|---|
 | Dossier pubblicati | 1: *Raio-X do Brasil por governo*, DOI di concetto `10.5281/zenodo.23604103` |
-| Pagina del dossier conservata | istantanea del 2026-10-23, sha256 della fonte `a5b5e9ebf77a32b5…` |
+| Pagina del dossier conservata | istantanea del 2026-10-28, sha256 della fonte `dbfa375349909db5…` |
 | File sotto il sigillo | 14 |
-| Test | 5 in `tests/` (pytest), più i controlli del README in `tests_readme/` |
+| Test | 6 in `tests/` (pytest), più i controlli del README in `tests_readme/` |
 | Dipendenze a runtime | 0 (solo la libreria standard di Python); pytest solo per eseguire i test |
 | Python | 3.11 e 3.12 (la matrice della CI) |
 | Hosting | GitHub Pages, dominio proprio `brazilian.agency` |
@@ -57,10 +57,10 @@ Output atteso (il tempo trascorso varia):
 
 ```text
 === 1/2 pytest ===
-.....                                                                    [100%]
-5 passed in 0.04s
+......                                                                   [100%]
+6 passed in 0.04s
 === 2/2 provenance ===
-provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb
+provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3
 run_all: OK (codes [0, 0])
 ```
 
@@ -78,7 +78,7 @@ Esegui `python3 sync_dossie.py <published-page.html> 001-raio-x-do-brasil` (inse
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cards-it-dark.svg">
-  <img src="docs/brand/cards-it-light.svg" alt="14 file sigillati in una catena SHA-256, 1 dossier pubblicato con DOI proprio, 5 test, 0 dipendenze a runtime" width="100%">
+  <img src="docs/brand/cards-it-light.svg" alt="14 file sigillati in una catena SHA-256, 1 dossier pubblicato con DOI proprio, 6 test, 0 dipendenze a runtime" width="100%">
 </picture>
 
 <picture>
@@ -96,16 +96,16 @@ Che cosa copre il sigillo, letto da `output/provenance.json`:
 | Codice | 3 | `make_provenance.py`, `run_all.py`, `sync_dossie.py` |
 | File di test | 1 | `tests/test_portal.py` |
 
-Che cosa dichiara la pagina iniziale sigillata sul dossier 001 (v1.0.0, 2026-10-23). Questi valori non sono misurati qui:
+Che cosa dichiara la pagina iniziale sigillata sul dossier 001 (v1.0.1, 2026-10-28). Questi valori non sono misurati qui:
 
 | Dichiarato | Valore |
 |---|---|
 | Numeri di un'infografica virale verificati contro fonti primarie | 57 |
-| Serie pubbliche con catena di hash, dal 1964 | 101 |
-| Test che fissano ogni numero pubblicato, nel repository del dossier | 152 |
-| Emendamenti datati alla preregistrazione | 11 |
+| Serie pubbliche con catena di hash, dal 1964 | 103 |
+| Test che fissano ogni numero pubblicato, nel repository del dossier | 120 |
+| Emendamenti datati alla preregistrazione | 13 |
 
-Ogni valore è letto da `index.html` e bloccato da `tests_readme/test_brand_numbers.py`. Sono i valori dell'istantanea: il repository del dossier ha pubblicato versioni successive (v1.0.1 e v1.1.0, come verificato il 2026-12-22), e questo portale non le segue. L'istantanea è inoltre anteriore a una correzione che il `CHANGELOG.md` del dossier registra il 2026-10-24 e che la v1.0.1 ha pubblicato: l'affermazione della pagina sul debito estero, secondo cui la banca centrale non ha un valore ufficiale 2026 del debito estero netto secondo nessuna delle sue definizioni, era sbagliata.
+Ogni valore è letto da `index.html` e bloccato da `tests_readme/test_brand_numbers.py`. Sono i valori della pagina nella versione v1.0.1 del dossier (2026-10-28). La versione successiva del repository del dossier, la v1.1.0 (2026-11-03, come verificato il 2026-12-22), aggiunge uno strato di evidenza causale che questa pagina non contiene, e questo portale non la segue. La copia ha sostituito un'istantanea precedente (2026-10-23) che conteneva un errore, corretto nella v1.0.1: la pagina diceva che la banca centrale non ha un valore ufficiale 2026 del debito estero netto secondo nessuna delle sue definizioni.
 
 ## Che cosa si afferma e che cosa no
 
@@ -121,9 +121,9 @@ Ogni valore è letto da `index.html` e bloccato da `tests_readme/test_brand_numb
 python3 make_provenance.py --verify
 ```
 
-Ricalcola il `chain_hash` dei 14 file sigillati, `h_0 = sha256('')` e `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` nell'ordine dei percorsi, e lo confronta con `output/provenance.json`. In caso di successo stampa `provenance verified: chain_hash fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb`; se un file sigillato è cambiato, stampa `DIVERGES: <path>` per ogni file il cui hash differisce dal registro e termina con `PROVENANCE FAILED`.
+Ricalcola il `chain_hash` dei 14 file sigillati, `h_0 = sha256('')` e `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` nell'ordine dei percorsi, e lo confronta con `output/provenance.json`. In caso di successo stampa `provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3`; se un file sigillato è cambiato, stampa `DIVERGES: <path>` per ogni file il cui hash differisce dal registro e termina con `PROVENANCE FAILED`.
 
-Per il dossier il registro conserva lo sha256 della copia (`ae8995e8b311915b…`), della pagina di origine (`output/raio-x.html` del suo repository, sha256 `a5b5e9ebf77a32b5…`) e il DOI; un test confronta la copia con il registro. La copia si può rifare: `sync_dossie.py` applicato alla pagina di origine al commit `c6c107f` del repository del dossier (2026-10-23, tra i suoi tag v1.0.0 e v1.0.1) dà un file identico byte per byte a `dossies/001-raio-x-do-brasil/index.html` (verificato il 2026-12-22).
+Per il dossier il registro conserva lo sha256 della copia (`c2cda61eee9b014b…`), della pagina di origine (`output/raio-x.html` del suo repository, sha256 `dbfa375349909db5…`) e il DOI; un test confronta la copia con il registro. La copia si può rifare: `sync_dossie.py` applicato a `output/raio-x.html` del repository del dossier al tag v1.0.1 (il file è identico nella v1.1.0) dà un file identico byte per byte a `dossies/001-raio-x-do-brasil/index.html` (verificato il 2026-12-22).
 
 `output/` è il registro stesso e resta fuori dal sigillo. Le registrazioni del terminale in `docs/demo/` stampano l'hash della catena, quindi restano fuori anch'esse.
 
@@ -196,6 +196,6 @@ Codice: Apache-2.0. Testi, emblema e dati derivati: CC BY 4.0 (`LICENSES/`, `NOT
 
 - Repository del dossier 001: <https://github.com/ulissesflores/brazil-governments-factcheck>, e il suo DOI di concetto: <https://doi.org/10.5281/zenodo.23604103>.
 - [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): il sigillo 1, la catena del portale, e il sigillo 2, le copie congelate dei dossier.
-- Decisioni: [base di sicurezza](docs/adr/0001-security-baseline-and-protected-main.md), [file della comunità](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), [arte del README e cinque lingue](docs/adr/0003-readme-art-and-five-language-readme.md).
+- Decisioni: [base di sicurezza](docs/adr/0001-security-baseline-and-protected-main.md), [file della comunità](docs/adr/0002-community-health-files-and-a-private-conduct-channel.md), [arte del README e cinque lingue](docs/adr/0004-readme-art-and-five-language-readme.md).
 - OpenSSF Scorecard, i controlli sulla catena di fornitura citati nella prima decisione: <https://github.com/ossf/scorecard>.
 - schema.org `Dataset`, il tipo del blocco JSON-LD della pagina iniziale: <https://schema.org/Dataset>.

@@ -159,15 +159,15 @@ class TestArtFacts(unittest.TestCase):
         f = mb.measure()
         self.assertEqual(f["sealed_files"], 14)
         self.assertEqual(f["kinds"], {"assets": 4, "pages": 3, "site": 3, "code": 3, "tests": 1})
-        self.assertEqual((f["dossiers"], f["tests"], f["runtime_dependencies"]), (1, 5, 0))
+        self.assertEqual((f["dossiers"], f["tests"], f["runtime_dependencies"]), (1, 6, 0))
         self.assertEqual(
             f["declared_by_dossier_page"],
-            {"numbers_checked": 57, "series": 101, "tests": 152, "amendments": 11},
+            {"numbers_checked": 57, "series": 103, "tests": 120, "amendments": 13},
         )
         self.assertEqual(f["dossier_doi"], "10.5281/zenodo.23604103")
         self.assertEqual(
             f["dossier_source_sha256"],
-            "a5b5e9ebf77a32b52663226c6b7765006b8254c4fa2a69118352662e74b6440b",
+            "dbfa375349909db528a862800feeba15cceee560485ac5ab54a734cf50a59cdc",
         )
 
     def test_the_counts_agree_with_the_tools_and_the_tree(self) -> None:
@@ -268,12 +268,12 @@ class TestReadmes(unittest.TestCase):
                 *(mb.fmt(declared[k], lang) for k in ("numbers_checked", "series", "tests")),
                 "codes [0, 0]",
                 "codes [1, 0]",
-                "c6c107f",
-                "v1.0.0",
+                "dbfa375349909db5",
                 "v1.0.1",
                 "v1.1.0",
                 "2026-10-23",
-                "2026-10-24",
+                "2026-10-28",
+                "2026-11-03",
                 "2026-12-22",
                 "001-raio-x-do-brasil",
             ]
@@ -292,7 +292,7 @@ class TestReadmes(unittest.TestCase):
             glance, seal, decl = tables[7], tables[5], tables[4]
             self.assertTrue(glance[0][1].startswith("1:"), name)
             self.assertTrue(f["dossier_source_sha256"][:16] in glance[1][1], name)
-            self.assertTrue("2026-10-23" in glance[1][1], name)
+            self.assertTrue("2026-10-28" in glance[1][1], name)
             self.assertEqual(glance[2][1], str(f["sealed_files"]), name)
             self.assertTrue(glance[3][1].startswith(f"{f['tests']} "), name)
             self.assertTrue(glance[4][1].startswith(f"{f['runtime_dependencies']} "), name)
@@ -402,7 +402,7 @@ class TestSealUntouched(unittest.TestCase):
             "docs/brand/facts.json",
             "docs/brand/lab-lockup-light.png",
             "docs/brand/lab-lockup-dark.png",
-            "docs/adr/0003-readme-art-and-five-language-readme.md",
+            "docs/adr/0004-readme-art-and-five-language-readme.md",
             *(
                 f"docs/brand/{k}-{lg}-{th}.svg"
                 for k in ("banner", "cards", "chart")

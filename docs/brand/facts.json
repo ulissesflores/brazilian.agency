@@ -8,18 +8,18 @@
     "tests": 1
   },
   "dossiers": 1,
-  "tests": 5,
+  "tests": 6,
   "runtime_dependencies": 0,
   "third_party_imports": [],
   "dossier_id": "001",
-  "chain_hash": "fbefe5325282338a8565b346771616600f992edd48437119a05f17e997ba51cb",
+  "chain_hash": "897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3",
   "dossier_doi": "10.5281/zenodo.23604103",
-  "dossier_copy_sha256": "ae8995e8b311915bd9016d81bdff5fca204e0cf3173a625da711f53ff28cebd0",
-  "dossier_source_sha256": "a5b5e9ebf77a32b52663226c6b7765006b8254c4fa2a69118352662e74b6440b",
+  "dossier_copy_sha256": "c2cda61eee9b014b2bd8706e62b92042fa5e9cba639eb7baba9cf066a4bf5fad",
+  "dossier_source_sha256": "dbfa375349909db528a862800feeba15cceee560485ac5ab54a734cf50a59cdc",
   "declared_by_dossier_page": {
     "numbers_checked": 57,
-    "series": 101,
-    "tests": 152,
-    "amendments": 11
+    "series": 103,
+    "tests": 120,
+    "amendments": 13
   }
 }
