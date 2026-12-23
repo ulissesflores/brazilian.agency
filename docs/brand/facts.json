@@ -12,14 +12,13 @@
   "runtime_dependencies": 0,
   "third_party_imports": [],
   "dossier_id": "001",
-  "chain_hash": "897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3",
+  "chain_hash": "6acb2c97a8dab4d14562371920f3f495c2e74d8cd214b094ab020065a51b010f",
   "dossier_doi": "10.5281/zenodo.23604103",
-  "dossier_copy_sha256": "c2cda61eee9b014b2bd8706e62b92042fa5e9cba639eb7baba9cf066a4bf5fad",
-  "dossier_source_sha256": "dbfa375349909db528a862800feeba15cceee560485ac5ab54a734cf50a59cdc",
+  "dossier_copy_sha256": "dccc1948f4451bb6caab39e09b6a65cbffebd021182c7e719197abdedf83900e",
+  "dossier_source_sha256": "28036e908ce427f902818d05c5975e2df0d35fe8ef34e31a9d8bd12545bf5566",
   "declared_by_dossier_page": {
     "numbers_checked": 57,
     "series": 103,
-    "tests": 120,
-    "amendments": 13
+    "tests": 120
   }
 }

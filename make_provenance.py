@@ -19,7 +19,7 @@ FONTE = {
     "repositorio": "https://github.com/ulissesflores/brazil-governments-factcheck",
     "doi": "10.5281/zenodo.23604103",
     "pagina_fonte": "output/raio-x.html",
-    "sha256_fonte": "dbfa375349909db528a862800feeba15cceee560485ac5ab54a734cf50a59cdc",
+    "sha256_fonte": "28036e908ce427f902818d05c5975e2df0d35fe8ef34e31a9d8bd12545bf5566",
 }
 
 

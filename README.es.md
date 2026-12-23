@@ -7,7 +7,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
-**Inteligencia de fuentes abiertas sobre política y datos públicos de Brasil: dossiers hechos solo con fuentes públicas, datos en bruto con hash, una regla escrita antes del resultado, literatura revisada por pares y un DOI. Este repositorio es el portal que los publica. Proyecto independiente, sin vínculo con ningún gobierno ni órgano público.**
+**El portal de dossiers sobre política y datos públicos de Brasil, hechos solo con fuentes públicas. Guarda un dossier hasta ahora. Proyecto independiente, sin vínculo con ningún gobierno ni órgano público.**
 
 ![licencia: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** El portal sella 14 archivos en una cadena SHA-256 (`chain_hash` `897b3252be65…`) y guarda un dossier: la copia con hash de su página, fechada el 2026-10-28. No mide nada sobre Brasil. Los 57 números y las 103 series citados abajo son los que declara la página sellada del dossier; la comprobación se hizo en el repositorio del propio dossier y aquí no se repite.
+> **Hallazgo.** El portal guarda un dossier: la copia con hash de su página, fechada el 2026-10-28, con tres frases corregidas el 2026-12-23. Sella 14 archivos en una cadena SHA-256 y no mide nada sobre Brasil. Las cifras del dossier citadas abajo son las que declara la página de inicio del portal; la comprobación se hizo en el repositorio del propio dossier y aquí no se repite.
 
 > [!NOTE]
 > Este repositorio contiene solo el portal. Cada dossier se aloja en su propio repositorio, con cadena de hash, preregistro, pruebas y DOI; el portal copia la página publicada y registra el hash de la copia y su origen.
@@ -38,7 +38,7 @@
 | Elemento | Valor |
 |---|---|
 | Dossiers publicados | 1: *Raio-X do Brasil por governo*, DOI de concepto `10.5281/zenodo.23604103` |
-| Página del dossier guardada | instantánea de 2026-10-28, sha256 de la fuente `dbfa375349909db5…` |
+| Página del dossier guardada | instantánea de 2026-10-28 con tres frases corregidas el 2026-12-23, sha256 de la fuente `28036e908ce427f9…` |
 | Archivos bajo el sello | 14 |
 | Pruebas | 6 en `tests/` (pytest), más las comprobaciones del README en `tests_readme/` |
 | Dependencias de ejecución | 0 (solo la biblioteca estándar de Python); pytest solo para ejecutar las pruebas |
@@ -60,7 +60,7 @@ Salida esperada (el tiempo transcurrido varía):
 ......                                                                   [100%]
 6 passed in 0.04s
 === 2/2 provenance ===
-provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3
+provenance verified: chain_hash 6acb2c97a8dab4d14562371920f3f495c2e74d8cd214b094ab020065a51b010f
 run_all: OK (codes [0, 0])
 ```
 
@@ -103,7 +103,6 @@ Lo que la página de inicio sellada declara sobre el dossier 001 (v1.0.1, 2026-1
 | Números de un infográfico viral comprobados contra fuentes primarias | 57 |
 | Series públicas con cadena de hash, desde 1964 | 103 |
 | Pruebas que fijan el valor de cada número publicado, en el repositorio del dossier | 120 |
-| Enmiendas fechadas al preregistro | 13 |
 
 Cada valor se lee de `index.html` y queda fijado por `tests_readme/test_brand_numbers.py`. Son los valores de la página en la versión v1.0.1 del dossier (2026-10-28). La versión posterior del repositorio del dossier, la v1.1.0 (2026-11-03, según se comprobó el 2026-12-22), añade una capa de evidencia causal que esta página no incluye, y este portal no la sigue. La copia sustituyó una instantánea anterior (2026-10-23) que traía un error, corregido en la v1.0.1: la página decía que el banco central no tiene valor oficial de 2026 de la deuda externa neta según ninguna de sus definiciones.
 
@@ -114,6 +113,7 @@ Cada valor se lee de `index.html` y queda fijado por `tests_readme/test_brand_nu
 | Los 14 archivos están cubiertos por un `chain_hash` que `--verify` recompone | Que el sello cubra todo el repositorio: README, metadatos, archivos de la comunidad, flujos de CI y `output/` quedan fuera | Los 14 archivos sellados, hasta un sello nuevo y una versión nueva del portal |
 | La página del dossier es la copia envuelta de una página fechada, y el hash de la fuente está registrado | Que la copia sea la última versión del dossier, o que `--verify` compruebe el origen registrado (repositorio, DOI, hash de la fuente) contra algo: son constantes en `make_provenance.py` | La página del dossier, hasta la próxima sincronización |
 | La página de inicio declara que el proyecto es independiente y sin vínculo con ningún gobierno ni órgano público | Que toda página lo declare (la prueba lee solo la página de inicio), cualquier autoridad más allá de la fuente citada en cada número, cualquier nota de mérito a un gobierno o a una persona | El emblema (un búho sobre la Cruz del Sur dentro de un anillo de eslabones), diseñado para este proyecto |
+| La página de inicio describe el método de los dossiers | Que los veredictos sobre los 57 números sean una prueba prerregistrada: sus especificaciones se fijaron después de una pasada exploratoria, y la página de inicio lo dice | La página de inicio, hasta un nuevo sello |
 
 ## Integridad
 
@@ -121,9 +121,9 @@ Cada valor se lee de `index.html` y queda fijado por `tests_readme/test_brand_nu
 python3 make_provenance.py --verify
 ```
 
-Recalcula el `chain_hash` de los 14 archivos sellados, `h_0 = sha256('')` y `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` en el orden de las rutas, y lo compara con `output/provenance.json`. Si la verificación tiene éxito, imprime `provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3`; si un archivo sellado cambió, imprime `DIVERGES: <path>` por cada archivo cuyo hash difiere del registro y termina en `PROVENANCE FAILED`.
+Recalcula el `chain_hash` de los 14 archivos sellados, `h_0 = sha256('')` y `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` en el orden de las rutas, y lo compara con `output/provenance.json`. Si la verificación tiene éxito, imprime `provenance verified: chain_hash 6acb2c97a8dab4d14562371920f3f495c2e74d8cd214b094ab020065a51b010f`; si un archivo sellado cambió, imprime `DIVERGES: <path>` por cada archivo cuyo hash difiere del registro y termina en `PROVENANCE FAILED`.
 
-Para el dossier, el registro guarda el sha256 de la copia (`c2cda61eee9b014b…`), de la página de origen (`output/raio-x.html` de su repositorio, sha256 `dbfa375349909db5…`) y el DOI; una prueba compara la copia con el registro. La copia se puede rehacer: `sync_dossie.py` aplicado a `output/raio-x.html` del repositorio del dossier en la etiqueta v1.0.1 (el archivo es idéntico en la v1.1.0) da un archivo idéntico byte a byte a `dossies/001-raio-x-do-brasil/index.html` (comprobado el 2026-12-22).
+Para el dossier, el registro guarda el sha256 de la copia (`dccc1948f4451bb6…`), de la página de origen (`output/raio-x.html` de su repositorio, sha256 `28036e908ce427f9…`) y el DOI; una prueba compara la copia con el registro. La copia se puede rehacer: `sync_dossie.py` aplicado a `output/raio-x.html` del repositorio del dossier en su rama principal (la página de la v1.0.1 y la v1.1.0 con tres frases, sobre el orden de las reglas y las rondas de búsqueda, corregidas el 2026-12-23) da un archivo idéntico byte a byte a `dossies/001-raio-x-do-brasil/index.html` (comprobado el 2026-12-23).
 
 `output/` es el propio registro y queda fuera del sello. Las grabaciones de terminal de `docs/demo/` imprimen el hash de la cadena, así que también quedan fuera.
 

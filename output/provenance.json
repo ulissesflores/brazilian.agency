@@ -1,5 +1,5 @@
 {
- "chain_hash": "897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3",
+ "chain_hash": "6acb2c97a8dab4d14562371920f3f495c2e74d8cd214b094ab020065a51b010f",
  "files": [
   {
    "path": "404.html",
@@ -27,15 +27,15 @@
   },
   {
    "path": "dossies/001-raio-x-do-brasil/index.html",
-   "sha256": "c2cda61eee9b014b2bd8706e62b92042fa5e9cba639eb7baba9cf066a4bf5fad"
+   "sha256": "dccc1948f4451bb6caab39e09b6a65cbffebd021182c7e719197abdedf83900e"
   },
   {
    "path": "index.html",
-   "sha256": "50a0e79db017fe37f8dc93b1cef15041473f72597df6f6c2507390ab760c5382"
+   "sha256": "9ef09ce2e886d391d5e28a841bb10c7448fd83dc0c887b09c72f49f485f561e8"
   },
   {
    "path": "make_provenance.py",
-   "sha256": "3b4575607b050abac422e97fe3aa25a26acdbd1faed1185adab3911f603b7613"
+   "sha256": "b22a8e00a6ff47991a72b2ca972b29e631cfe282037093693e9bbd3b9dc9ed52"
   },
   {
    "path": "robots.txt",
@@ -59,11 +59,11 @@
   }
  ],
  "dossie_001": {
-  "sha256": "c2cda61eee9b014b2bd8706e62b92042fa5e9cba639eb7baba9cf066a4bf5fad",
+  "sha256": "dccc1948f4451bb6caab39e09b6a65cbffebd021182c7e719197abdedf83900e",
   "repositorio": "https://github.com/ulissesflores/brazil-governments-factcheck",
   "doi": "10.5281/zenodo.23604103",
   "pagina_fonte": "output/raio-x.html",
-  "sha256_fonte": "dbfa375349909db528a862800feeba15cceee560485ac5ab54a734cf50a59cdc"
+  "sha256_fonte": "28036e908ce427f902818d05c5975e2df0d35fe8ef34e31a9d8bd12545bf5566"
  },
  "rule": "h_0 = sha256(''); h_i = sha256(h_{i-1} + path_i + sha256(file_i)); path order"
 }
