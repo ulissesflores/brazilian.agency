@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** The portal holds one dossier: a hashed copy of its page, dated 2026-10-28. It seals 14 files in one SHA-256 chain and measures nothing about Brazil. The figures of the dossier quoted below are what its page declares; the checking was done in the dossier's own repository and is not re-run here.
+> **Finding.** The portal holds one dossier: a hashed copy of its page, dated 2026-10-28, with three sentences corrected on 2026-12-23. It seals 14 files in one SHA-256 chain and measures nothing about Brazil. The figures of the dossier quoted below are what the portal's home page declares; the checking was done in the dossier's own repository and is not re-run here.
 
 > [!NOTE]
 > This repository holds only the portal. Each dossier lives in its own repository, with its hash chain, pre-registration, tests and DOI; the portal copies the published page and records the hash of the copy and its origin.
@@ -38,7 +38,7 @@
 | Item | Value |
 |---|---|
 | Dossiers published | 1: *Raio-X do Brasil por governo*, concept DOI `10.5281/zenodo.23604103` |
-| Dossier page held | snapshot of 2026-10-28, source sha256 `dbfa375349909db5…` |
+| Dossier page held | snapshot of 2026-10-28 with three sentences corrected on 2026-12-23, source sha256 `28036e908ce427f9…` |
 | Files under the seal | 14 |
 | Tests | 6 in `tests/` (pytest), plus the README checks in `tests_readme/` |
 | Runtime dependencies | 0 (standard-library Python); pytest only to run the tests |
@@ -60,7 +60,7 @@ Expected output (the elapsed time varies):
 ......                                                                   [100%]
 6 passed in 0.04s
 === 2/2 provenance ===
-provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3
+provenance verified: chain_hash 6acb2c97a8dab4d14562371920f3f495c2e74d8cd214b094ab020065a51b010f
 run_all: OK (codes [0, 0])
 ```
 
@@ -103,7 +103,6 @@ What the sealed home page declares about dossier 001 (v1.0.1, 2026-10-28). These
 | Numbers of a viral infographic checked against primary sources | 57 |
 | Public series with a hash chain, since 1964 | 103 |
 | Tests that pin each published number, in the dossier's repository | 120 |
-| Dated amendments to the pre-registration | 13 |
 
 Each value is read from `index.html` and locked by `tests_readme/test_brand_numbers.py`. They are the values of the page as of dossier v1.0.1 (2026-10-28). The dossier repository's later version, v1.1.0 (2026-11-03, as checked on 2026-12-22), adds a causal-evidence layer that this page does not carry, and this portal does not follow it. The copy replaced an earlier snapshot (2026-10-23) that carried an error, corrected in v1.0.1: the page said that the central bank has no official 2026 value of net external debt under any of its definitions.
 
@@ -114,7 +113,7 @@ Each value is read from `index.html` and locked by `tests_readme/test_brand_numb
 | The 14 files are covered by one `chain_hash` that `--verify` recomputes | That the seal covers the whole repository: README, metadata, community files, CI workflows and `output/` are outside it | The 14 sealed files, until a new seal and a new version of the portal |
 | The dossier page is the wrapped copy of one dated page, and its source hash is recorded | That the copy is the latest version of the dossier, or that `--verify` checks the recorded origin (repository, DOI, source hash) against anything: they are constants in `make_provenance.py` | The dossier page, until the next sync |
 | The home page states that the project is independent and has no link to any government or public body | That every page states it (the test reads the home page only), any authority beyond the source cited for each number, any merit rating of a government or a person | The emblem (an owl over the Southern Cross inside a ring of links), designed for this project |
-| The home page describes the method of the dossiers | That the rule for every verdict was written before the result, as the home page says in general terms: the dossier's repository declares that the specifications for the 57 numbers were fixed after an exploratory pass | The home page, until a new seal |
+| The home page describes the method of the dossiers | That the verdicts on the 57 numbers are a pre-registered test: their specifications were fixed after an exploratory pass, and the home page says so | The home page, until a new seal |
 
 ## Integrity
 
@@ -122,9 +121,9 @@ Each value is read from `index.html` and locked by `tests_readme/test_brand_numb
 python3 make_provenance.py --verify
 ```
 
-It recomputes the `chain_hash` over the 14 sealed files, `h_0 = sha256('')` and `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` in path order, and compares it with `output/provenance.json`. Success prints `provenance verified: chain_hash 897b3252be655b3aeedf7b5b18635b870b6d01a470e28025289b1a0e64d2b3a3`; if a sealed file changed, it prints `DIVERGES: <path>` for each file whose hash differs from the record and ends in `PROVENANCE FAILED`.
+It recomputes the `chain_hash` over the 14 sealed files, `h_0 = sha256('')` and `h_i = sha256(h_{i-1} + path_i + sha256(file_i))` in path order, and compares it with `output/provenance.json`. Success prints `provenance verified: chain_hash 6acb2c97a8dab4d14562371920f3f495c2e74d8cd214b094ab020065a51b010f`; if a sealed file changed, it prints `DIVERGES: <path>` for each file whose hash differs from the record and ends in `PROVENANCE FAILED`.
 
-For the dossier the record keeps the sha256 of the copy (`c2cda61eee9b014b…`), the source page (`output/raio-x.html` of its repository, sha256 `dbfa375349909db5…`) and the DOI; a test compares the copy with the record. The copy can be rebuilt: `sync_dossie.py` applied to `output/raio-x.html` of the dossier repository at tag v1.0.1 (the file is identical at v1.1.0) gives a file byte-identical to `dossies/001-raio-x-do-brasil/index.html` (checked 2026-12-22).
+For the dossier the record keeps the sha256 of the copy (`dccc1948f4451bb6…`), the source page (`output/raio-x.html` of its repository, sha256 `28036e908ce427f9…`) and the DOI; a test compares the copy with the record. The copy can be rebuilt: `sync_dossie.py` applied to `output/raio-x.html` of the dossier repository on its main branch (the page of v1.0.1 and v1.1.0 with three sentences, on the order of the rules and the search rounds, corrected on 2026-12-23) gives a file byte-identical to `dossies/001-raio-x-do-brasil/index.html` (checked 2026-12-23).
 
 `output/` is the record itself and sits outside the seal. The terminal recordings in `docs/demo/` print the chain hash, so they sit outside it too.
 

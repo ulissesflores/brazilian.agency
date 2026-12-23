@@ -375,7 +375,7 @@ def measure() -> dict:
         Sealed files and their kinds (``output/provenance.json``), test functions of
         ``tests/test_portal.py`` (counted from the syntax tree), runtime dependencies
         (``pyproject.toml``), the dossier's DOI and source hash (``output/provenance.json``) and
-        the four numbers that the sealed home page declares about dossier 001 (``index.html``).
+        the three numbers that the sealed home page declares about dossier 001 (``index.html``).
         Also written to ``facts.json`` and locked by ``tests_readme/test_brand_numbers.py``.
     """
     prov = json.loads((ROOT / "output" / "provenance.json").read_text(encoding="utf-8"))
@@ -391,7 +391,6 @@ def measure() -> dict:
             ("numbers_checked", r"imprime (\d+) números"),
             ("series", r"(\d+) séries com cadeia de hash"),
             ("tests", r"(\d+) testes que pinam"),
-            ("amendments", r"(\d+) emendas datadas"),
         )
     }
     dossier = prov["dossie_001"]
@@ -460,7 +459,7 @@ SPEC = {
             tag="Independent portal of open-source intelligence on Brazil: it seals {nfiles} files in one SHA-256 chain and hosts a hashed copy of dossier {dossier}.",
             chips="independent  ·  no link to any government body  ·  no runtime dependencies  ·  sealed SHA-256 chain",
             cards=[
-                "files sealed in one SHA-256 chain: pages, site files, assets, code and one test file",
+                "files sealed in one SHA-256 chain: pages, site, assets, code and tests",
                 "dossier published, with its own DOI; the portal holds a hashed copy of its page",
                 "tests on the home page, the sitemap and the sealed copy of the dossier page",
                 "runtime dependencies; pytest is needed only to run the tests",

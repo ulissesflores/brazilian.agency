@@ -162,12 +162,12 @@ class TestArtFacts(unittest.TestCase):
         self.assertEqual((f["dossiers"], f["tests"], f["runtime_dependencies"]), (1, 6, 0))
         self.assertEqual(
             f["declared_by_dossier_page"],
-            {"numbers_checked": 57, "series": 103, "tests": 120, "amendments": 13},
+            {"numbers_checked": 57, "series": 103, "tests": 120},
         )
         self.assertEqual(f["dossier_doi"], "10.5281/zenodo.23604103")
         self.assertEqual(
             f["dossier_source_sha256"],
-            "dbfa375349909db528a862800feeba15cceee560485ac5ab54a734cf50a59cdc",
+            "28036e908ce427f902818d05c5975e2df0d35fe8ef34e31a9d8bd12545bf5566",
         )
 
     def test_the_counts_agree_with_the_tools_and_the_tree(self) -> None:
@@ -268,13 +268,14 @@ class TestReadmes(unittest.TestCase):
                 *(mb.fmt(declared[k], lang) for k in ("numbers_checked", "series", "tests")),
                 "codes [0, 0]",
                 "codes [1, 0]",
-                "dbfa375349909db5",
+                "28036e908ce427f9",
                 "v1.0.1",
                 "v1.1.0",
                 "2026-10-23",
                 "2026-10-28",
                 "2026-11-03",
                 "2026-12-22",
+                "2026-12-23",
                 "001-raio-x-do-brasil",
             ]
             for token in expected:
@@ -289,7 +290,7 @@ class TestReadmes(unittest.TestCase):
         }
         for name in LANGS.values():
             tables = {(len(rows), len(rows[0])): rows for rows in _tables(_plain(name))}
-            glance, seal, decl = tables[7, 2], tables[5, 3], tables[4, 2]
+            glance, seal, decl = tables[7, 2], tables[5, 3], tables[3, 2]
             self.assertTrue(glance[0][1].startswith("1:"), name)
             self.assertTrue(f["dossier_source_sha256"][:16] in glance[1][1], name)
             self.assertTrue("2026-10-28" in glance[1][1], name)
