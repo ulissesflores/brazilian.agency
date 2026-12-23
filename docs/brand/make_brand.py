@@ -473,7 +473,7 @@ SPEC = {
             tag="Portal independente de inteligência de fontes abertas sobre o Brasil: sela {nfiles} arquivos numa cadeia SHA-256 e abriga a cópia com hash do dossiê {dossier}.",
             chips="independente  ·  sem vínculo com governo  ·  sem dependências de execução  ·  cadeia SHA-256 selada",
             cards=[
-                "arquivos numa cadeia SHA-256: páginas, arquivos do site, ativos, código e um arquivo de teste",
+                "arquivos numa cadeia SHA-256: páginas, site, ativos, código e testes",
                 "dossiê publicado, com DOI próprio; o portal guarda a cópia com hash da página dele",
                 "testes sobre a página inicial, o sitemap e a cópia selada da página do dossiê",
                 "dependências de execução; o pytest só é preciso para rodar os testes",
@@ -486,7 +486,7 @@ SPEC = {
             tag="Portal independiente de inteligencia de fuentes abiertas sobre Brasil: sella {nfiles} archivos en una cadena SHA-256 y aloja la copia con hash del dossier {dossier}.",
             chips="independiente  ·  sin vínculo con ningún gobierno  ·  sin dependencias de ejecución  ·  cadena SHA-256 sellada",
             cards=[
-                "archivos en una cadena SHA-256: páginas, sitio, recursos, código y un archivo de pruebas",
+                "archivos en una cadena SHA-256: páginas, sitio, recursos, código y pruebas",
                 "dossier publicado, con DOI propio; el portal guarda la copia con hash de su página",
                 "pruebas sobre la página de inicio, el sitemap y la copia sellada del dossier",
                 "dependencias de ejecución; pytest solo hace falta para correr las pruebas",
@@ -499,7 +499,7 @@ SPEC = {
             tag="Portale indipendente di intelligence su fonti aperte sul Brasile: sigilla {nfiles} file in una catena SHA-256 e ospita la copia con hash del dossier {dossier}.",
             chips="indipendente  ·  nessun legame con governi  ·  nessuna dipendenza a runtime  ·  catena SHA-256 sigillata",
             cards=[
-                "file in una catena SHA-256: pagine, file del sito, risorse, codice e un file di test",
+                "file in una catena SHA-256: pagine, sito, risorse, codice e test",
                 "dossier pubblicato, con DOI proprio; il portale ne conserva la copia con hash",
                 "test su pagina iniziale, sitemap e copia sigillata della pagina del dossier",
                 "dipendenze a runtime; pytest serve solo per eseguire i test",
@@ -512,7 +512,7 @@ SPEC = {
             tag="פורטל עצמאי למודיעין ממקורות פתוחים על ברזיל: חותם {nfiles} קבצים בשרשרת ‏SHA-256‏ אחת ומארח עותק עם גיבוב רשום של תיק {dossier}.",
             chips="עצמאי  ·  ללא קשר לממשלה  ·  ללא תלויות בזמן ריצה  ·  שרשרת ‏SHA-256‏ חתומה",
             cards=[
-                "קבצים חתומים בשרשרת ‏SHA-256‏ אחת: דפים, קבצי אתר, נכסים, קוד וקובץ בדיקות אחד",
+                "קבצים חתומים בשרשרת ‏SHA-256‏ אחת: דפים, אתר, נכסים, קוד ובדיקות",
                 "תיק שפורסם, עם ‏DOI‏ משלו; הפורטל מחזיק עותק של הדף שלו עם גיבוב רשום",
                 "בדיקות על דף הבית, מפת האתר והעותק החתום של דף התיק",
                 "תלויות בזמן ריצה; ‏pytest‏ נדרש רק להרצת הבדיקות",

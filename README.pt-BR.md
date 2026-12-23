@@ -7,7 +7,7 @@
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
-**Inteligência de fontes abertas sobre política e dados públicos do Brasil: dossiês feitos só com fonte pública, dado bruto com hash, regra escrita antes do resultado, literatura revisada por pares e DOI. Este repositório é o portal que os publica. Projeto independente, sem vínculo com governo ou órgão público.**
+**O portal de dossiês sobre política e dados públicos do Brasil, feitos só com fonte pública. Guarda um dossiê até agora. Projeto independente, sem vínculo com governo ou órgão público.**
 
 ![licença: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** O portal sela 14 arquivos numa cadeia SHA-256 (`chain_hash` `897b3252be65…`) e guarda um dossiê: a cópia com hash da página dele, de 2026-10-28. O portal não mede nada sobre o Brasil. Os 57 números e as 103 séries citados abaixo são os que a página selada do dossiê declara; a conferência foi feita no repositório do próprio dossiê e não é refeita aqui.
+> **Achado.** O portal guarda um dossiê: a cópia com hash da página dele, de 2026-10-28. Sela 14 arquivos numa cadeia SHA-256 e não mede nada sobre o Brasil. Os números do dossiê citados abaixo são os que a página dele declara; a conferência foi feita no repositório do próprio dossiê e não é refeita aqui.
 
 > [!NOTE]
 > Este repositório contém só o portal. Cada dossiê fica no seu próprio repositório, com cadeia de hash, pré-registro, testes e DOI; o portal copia a página publicada e registra o hash da cópia e a origem.
@@ -114,6 +114,7 @@ Cada valor é lido de `index.html` e travado por `tests_readme/test_brand_number
 | Os 14 arquivos estão cobertos por um `chain_hash` que o `--verify` recompõe | Que o selo cubra o repositório inteiro: README, metadados, arquivos da comunidade, fluxos de CI e `output/` ficam fora dele | Os 14 arquivos selados, até um selo novo e uma versão nova do portal |
 | A página do dossiê é a cópia embrulhada de uma página datada, e o hash da fonte está registrado | Que a cópia seja a última versão do dossiê, ou que o `--verify` confira a origem registrada (repositório, DOI, hash da fonte) contra algo: são constantes em `make_provenance.py` | A página do dossiê, até a próxima sincronização |
 | A página inicial declara que o projeto é independente e sem vínculo com governo ou órgão público | Que toda página o declare (o teste lê só a página inicial), qualquer autoridade além da fonte citada em cada número, qualquer nota de mérito a governo ou pessoa | O emblema (uma coruja sobre o Cruzeiro do Sul dentro de um anel de elos), desenhado para este projeto |
+| A página inicial descreve o método dos dossiês | Que a regra de cada veredito foi escrita antes do resultado, como a página inicial diz em termos gerais: o repositório do dossiê declara que as especificações dos 57 números foram fixadas depois de uma passada exploratória | A página inicial, até um novo selo |
 
 ## Integridade
 

@@ -7,7 +7,7 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
-**Open-source intelligence on Brazilian politics and public data: dossiers built only from public sources, with hashed raw data, a rule written before the result, peer-reviewed literature and a DOI. This repository is the portal that publishes them. An independent project, with no link to any government or public body.**
+**The portal of dossiers on Brazilian politics and public data, built from public sources only. It holds one dossier so far. An independent project, with no link to any government or public body.**
 
 ![license: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** The portal seals 14 files in one SHA-256 chain (`chain_hash` `897b3252be65…`) and holds one dossier: a hashed copy of its page, dated 2026-10-28. It measures nothing about Brazil. The 57 numbers and 103 series quoted below are what the sealed page of the dossier declares; the checking was done in the dossier's own repository and is not re-run here.
+> **Finding.** The portal holds one dossier: a hashed copy of its page, dated 2026-10-28. It seals 14 files in one SHA-256 chain and measures nothing about Brazil. The figures of the dossier quoted below are what its page declares; the checking was done in the dossier's own repository and is not re-run here.
 
 > [!NOTE]
 > This repository holds only the portal. Each dossier lives in its own repository, with its hash chain, pre-registration, tests and DOI; the portal copies the published page and records the hash of the copy and its origin.
@@ -114,6 +114,7 @@ Each value is read from `index.html` and locked by `tests_readme/test_brand_numb
 | The 14 files are covered by one `chain_hash` that `--verify` recomputes | That the seal covers the whole repository: README, metadata, community files, CI workflows and `output/` are outside it | The 14 sealed files, until a new seal and a new version of the portal |
 | The dossier page is the wrapped copy of one dated page, and its source hash is recorded | That the copy is the latest version of the dossier, or that `--verify` checks the recorded origin (repository, DOI, source hash) against anything: they are constants in `make_provenance.py` | The dossier page, until the next sync |
 | The home page states that the project is independent and has no link to any government or public body | That every page states it (the test reads the home page only), any authority beyond the source cited for each number, any merit rating of a government or a person | The emblem (an owl over the Southern Cross inside a ring of links), designed for this project |
+| The home page describes the method of the dossiers | That the rule for every verdict was written before the result, as the home page says in general terms: the dossier's repository declares that the specifications for the 57 numbers were fixed after an exploratory pass | The home page, until a new seal |
 
 ## Integrity
 

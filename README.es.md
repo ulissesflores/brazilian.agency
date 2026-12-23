@@ -7,7 +7,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
-**Inteligencia de fuentes abiertas sobre política y datos públicos de Brasil: dossiers hechos solo con fuentes públicas, datos en bruto con hash, una regla escrita antes del resultado, literatura revisada por pares y un DOI. Este repositorio es el portal que los publica. Proyecto independiente, sin vínculo con ningún gobierno ni órgano público.**
+**El portal de dossiers sobre política y datos públicos de Brasil, hechos solo con fuentes públicas. Guarda un dossier hasta ahora. Proyecto independiente, sin vínculo con ningún gobierno ni órgano público.**
 
 ![licencia: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** El portal sella 14 archivos en una cadena SHA-256 (`chain_hash` `897b3252be65…`) y guarda un dossier: la copia con hash de su página, fechada el 2026-10-28. No mide nada sobre Brasil. Los 57 números y las 103 series citados abajo son los que declara la página sellada del dossier; la comprobación se hizo en el repositorio del propio dossier y aquí no se repite.
+> **Hallazgo.** El portal guarda un dossier: la copia con hash de su página, fechada el 2026-10-28. Sella 14 archivos en una cadena SHA-256 y no mide nada sobre Brasil. Las cifras del dossier citadas abajo son las que declara su página; la comprobación se hizo en el repositorio del propio dossier y aquí no se repite.
 
 > [!NOTE]
 > Este repositorio contiene solo el portal. Cada dossier se aloja en su propio repositorio, con cadena de hash, preregistro, pruebas y DOI; el portal copia la página publicada y registra el hash de la copia y su origen.
@@ -114,6 +114,7 @@ Cada valor se lee de `index.html` y queda fijado por `tests_readme/test_brand_nu
 | Los 14 archivos están cubiertos por un `chain_hash` que `--verify` recompone | Que el sello cubra todo el repositorio: README, metadatos, archivos de la comunidad, flujos de CI y `output/` quedan fuera | Los 14 archivos sellados, hasta un sello nuevo y una versión nueva del portal |
 | La página del dossier es la copia envuelta de una página fechada, y el hash de la fuente está registrado | Que la copia sea la última versión del dossier, o que `--verify` compruebe el origen registrado (repositorio, DOI, hash de la fuente) contra algo: son constantes en `make_provenance.py` | La página del dossier, hasta la próxima sincronización |
 | La página de inicio declara que el proyecto es independiente y sin vínculo con ningún gobierno ni órgano público | Que toda página lo declare (la prueba lee solo la página de inicio), cualquier autoridad más allá de la fuente citada en cada número, cualquier nota de mérito a un gobierno o a una persona | El emblema (un búho sobre la Cruz del Sur dentro de un anillo de eslabones), diseñado para este proyecto |
+| La página de inicio describe el método de los dossiers | Que la regla de cada veredicto se escribió antes del resultado, como dice la página de inicio en términos generales: el repositorio del dossier declara que las especificaciones de los 57 números se fijaron después de una pasada exploratoria | La página de inicio, hasta un nuevo sello |
 
 ## Integridad
 

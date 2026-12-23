@@ -288,8 +288,8 @@ class TestReadmes(unittest.TestCase):
             p["path"] for p in json.loads((ROOT / "output/provenance.json").read_text())["files"]
         }
         for name in LANGS.values():
-            tables = {len(rows): rows for rows in _tables(_plain(name))}
-            glance, seal, decl = tables[7], tables[5], tables[4]
+            tables = {(len(rows), len(rows[0])): rows for rows in _tables(_plain(name))}
+            glance, seal, decl = tables[7, 2], tables[5, 3], tables[4, 2]
             self.assertTrue(glance[0][1].startswith("1:"), name)
             self.assertTrue(f["dossier_source_sha256"][:16] in glance[1][1], name)
             self.assertTrue("2026-10-28" in glance[1][1], name)

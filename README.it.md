@@ -7,7 +7,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
-**Intelligence su fonti aperte sulla politica e sui dati pubblici del Brasile: dossier costruiti solo con fonti pubbliche, dati grezzi con hash, una regola scritta prima del risultato, letteratura sottoposta a revisione tra pari e un DOI. Questo repository è il portale che li pubblica. Progetto indipendente, senza alcun legame con governi o enti pubblici.**
+**Il portale dei dossier sulla politica e sui dati pubblici del Brasile, costruiti solo con fonti pubbliche. Finora conserva un dossier. Progetto indipendente, senza alcun legame con governi o enti pubblici.**
 
 ![licenza: Apache-2.0 + CC BY 4.0](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC%20BY%204.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-informational)
@@ -20,7 +20,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Il portale sigilla 14 file in una catena SHA-256 (`chain_hash` `897b3252be65…`) e conserva un dossier: la copia con hash della sua pagina, datata 2026-10-28. Non misura nulla sul Brasile. I 57 numeri e le 103 serie citati sotto sono quelli che dichiara la pagina sigillata del dossier; la verifica è stata fatta nel repository del dossier stesso e qui non viene rifatta.
+> **Risultato.** Il portale conserva un dossier: la copia con hash della sua pagina, datata 2026-10-28. Sigilla 14 file in una catena SHA-256 e non misura nulla sul Brasile. Le cifre del dossier citate sotto sono quelle che dichiara la sua pagina; la verifica è stata fatta nel repository del dossier stesso e qui non viene rifatta.
 
 > [!NOTE]
 > Questo repository contiene solo il portale. Ogni dossier è ospitato nel proprio repository, con catena di hash, preregistrazione, test e DOI; il portale copia la pagina pubblicata e registra l'hash della copia e la sua origine.
@@ -114,6 +114,7 @@ Ogni valore è letto da `index.html` e bloccato da `tests_readme/test_brand_numb
 | I 14 file sono coperti da un `chain_hash` che `--verify` ricalcola | Che il sigillo copra l'intero repository: README, metadati, file della comunità, workflow di CI e `output/` ne sono fuori | I 14 file sigillati, fino a un nuovo sigillo e a una nuova versione del portale |
 | La pagina del dossier è la copia avvolta di una pagina datata, e l'hash della fonte è registrato | Che la copia sia l'ultima versione del dossier, o che `--verify` controlli l'origine registrata (repository, DOI, hash della fonte) rispetto a qualcosa: sono costanti in `make_provenance.py` | La pagina del dossier, fino alla prossima sincronizzazione |
 | La pagina iniziale dichiara che il progetto è indipendente e senza legami con governi o enti pubblici | Che ogni pagina lo dichiari (il test legge solo la pagina iniziale), qualsiasi autorità oltre la fonte citata per ogni numero, qualsiasi giudizio di merito su un governo o su una persona | L'emblema (un gufo sulla Croce del Sud dentro un anello di maglie), disegnato per questo progetto |
+| La pagina iniziale descrive il metodo dei dossier | Che la regola di ogni verdetto sia stata scritta prima del risultato, come la pagina iniziale dice in termini generali: il repository del dossier dichiara che le specifiche dei 57 numeri sono state fissate dopo un passaggio esplorativo | La pagina iniziale, fino a un nuovo sigillo |
 
 ## Integrità
 
